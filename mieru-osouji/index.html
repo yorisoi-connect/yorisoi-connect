@@ -9,7 +9,7 @@
         ロゴ             → assets/img/logo.svg（今はテキスト）
         ファーストビュー → assets/img/hero.jpg（写真枠はいったん削除。写真ができたらヒーローに戻す）
         作業事例         → assets/img/case-*.jpg（今はグレーのダミー枠）
-        OGP              → assets/img/ogp.png（今は会社サイトの /assets/images/ogp.png を仮使用）
+        OGP              → assets/img/ogp.png（2026-11-30 作成済み。元のHTMLは手元の knowledge/ogp/mieru-ogp-source.html）
       TODO 士業の確認：ホームページが一通りできて見直すタイミングで、ページとサービスの中から
         確認してもらうものをまとめて洗い出す（キャンセル料、注意事項、事例写真の掲載など）
     ======================================================================
@@ -29,8 +29,7 @@
   <meta property="og:title" content="みえる！おそうじ｜エアコンクリーニング・ハウスクリーニング（東京・千葉・埼玉・神奈川）">
   <meta property="og:description" content="料金、作業、仕上がり、すべてお見せします！エアコンクリーニングをはじめとするハウスクリーニングサービス。対応エリアは東京・千葉・埼玉・神奈川。">
   <meta property="og:url" content="https://yorisoi-connect.com/mieru-osouji/">
-  <!-- TODO 画像：OGP画像。専用画像ができたら https://yorisoi-connect.com/mieru-osouji/assets/img/ogp.png に差し替え -->
-  <meta property="og:image" content="https://yorisoi-connect.com/assets/images/ogp.png">
+  <meta property="og:image" content="https://yorisoi-connect.com/mieru-osouji/assets/img/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- 構造化データ：確定している項目だけ。電話番号・レビュー・価格は確定するまで入れない -->
@@ -627,7 +626,10 @@
           </details>
           <details class="faq-item">
             <summary>支払い方法は何がありますか？</summary>
+            <!-- CASH-ONLY: 戻すときは下の1行を次の文にする
             <p class="faq-a">現金、クレジットカード、銀行振込、QR決済に対応しています。お支払いは作業当日、基本的に作業が終わったあとにお願いしています。銀行振込の振込手数料は、お客様のご負担となります。</p>
+            -->
+            <p class="faq-a">お支払いは現金のみとなります。作業当日、基本的に作業が終わったあとにお願いしています。</p>
           </details>
           <details class="faq-item">
             <summary>キャンセルはできますか？</summary>
@@ -705,7 +707,7 @@
           <p class="footer-operator-name">運営：<a href="/company/">よりそいコネクト</a></p>
           <ul>
             <li><a href="/company/">会社概要</a></li>
-            <li><a href="/moshimoshi-call/">もしもしコール</a></li>
+            <!-- OMIT(moshimoshi-call): 復元時はコメントを外す <li><a href="/moshimoshi-call/">もしもしコール</a></li> -->
             <li><a href="/mieru-osouji/terms/">利用規約</a></li>
             <li><a href="/mieru-osouji/privacy/">プライバシーポリシー</a></li>
             <li><a href="/mieru-osouji/law/">特定商取引法にもとづく表示</a></li>

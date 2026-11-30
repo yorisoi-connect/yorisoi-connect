@@ -17,8 +17,7 @@
   <meta property="og:title" content="特定商取引法にもとづく表示｜みえる！おそうじ">
   <meta property="og:description" content="みえる！おそうじ（ハウスクリーニング）の特定商取引法にもとづく表示です。">
   <meta property="og:url" content="https://yorisoi-connect.com/mieru-osouji/law/">
-  <!-- TODO 画像：OGP画像。専用画像ができたら差し替え（トップページと同じ仮画像） -->
-  <meta property="og:image" content="https://yorisoi-connect.com/assets/images/ogp.png">
+  <meta property="og:image" content="https://yorisoi-connect.com/mieru-osouji/assets/img/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,7 +130,8 @@
             <div><dt>サービスの内容</dt><dd>ハウスクリーニング（エアコン・水まわり・窓・ベランダ・床・空室清掃など）。くわしくは<a href="/mieru-osouji/service/">サービス一覧</a>をご覧ください。</dd></div>
             <div><dt>料金</dt><dd>各サービスのページに記載の税込価格です。ご予約のときに、総額の目安をお伝えします。</dd></div>
             <div><dt>料金のほかにかかるもの</dt><dd>無料で停められる場所がない場合の有料駐車場の実費、高い場所の作業料金（50cmごとに3,000円）、作業に使う水道・電気の料金、銀行振込の手数料。出張料金はいただきません。</dd></div>
-            <div><dt>お支払い方法</dt><dd>現金・クレジットカード・銀行振込・QR決済</dd></div>
+            <!-- CASH-ONLY: 戻すときは下の1行を <div><dt>お支払い方法</dt><dd>現金・クレジットカード・銀行振込・QR決済</dd></div> にする -->
+            <div><dt>お支払い方法</dt><dd>現金のみ</dd></div>
             <div><dt>お支払いの時期</dt><dd>作業当日、作業が終わったあと</dd></div>
             <div><dt>作業の時期</dt><dd>ご予約のときに決めた作業日にお伺いします。</dd></div>
             <div><dt>キャンセル・日程変更</dt><dd>作業日の2日前までのご連絡は無料です。前日・当日のご連絡と、お伺いしたあとにご不在などで作業できなかった場合は、お見積り金額（税込）が20,000円未満なら5,500円、20,000円以上なら11,000円を頂戴いたします（お見積り金額を超える場合は、お見積り金額まで）。くわしくは<a href="/mieru-osouji/terms/">利用規約</a>の第5条・第6条をご覧ください。</dd></div>
@@ -164,7 +164,7 @@
           <p class="footer-operator-name">運営：<a href="/company/">よりそいコネクト</a></p>
           <ul>
             <li><a href="/company/">会社概要</a></li>
-            <li><a href="/moshimoshi-call/">もしもしコール</a></li>
+            <!-- OMIT(moshimoshi-call): 復元時はコメントを外す <li><a href="/moshimoshi-call/">もしもしコール</a></li> -->
             <li><a href="/mieru-osouji/terms/">利用規約</a></li>
             <li><a href="/mieru-osouji/privacy/">プライバシーポリシー</a></li>
             <li><a href="/mieru-osouji/law/">特定商取引法にもとづく表示</a></li>

@@ -4,6 +4,7 @@
     <loc>https://yorisoi-connect.com/</loc>
     <lastmod>2026-10-29</lastmod>
   </url>
+  <!-- OMIT(moshimoshi-call): 復元時はコメントを外す
   <url>
     <loc>https://yorisoi-connect.com/moshimoshi-call/</loc>
     <lastmod>2026-10-29</lastmod>
@@ -32,6 +33,7 @@
     <loc>https://yorisoi-connect.com/moshimoshi-call/blog/moshimoshi-call-site-open/</loc>
     <lastmod>2026-10-29</lastmod>
   </url>
+  -->
   <url>
     <loc>https://yorisoi-connect.com/company/</loc>
     <lastmod>2026-10-29</lastmod>

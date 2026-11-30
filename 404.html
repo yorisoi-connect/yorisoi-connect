@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- html.js付与（JS動作時のみ出現アニメを有効化）＋文字サイズ設定（標準/大）の復元 -->
+  <script>(function(d){d.className+=" js";try{if(localStorage.getItem("mc-fs")==="lg")d.className+=" fs-lg"}catch(e){}})(document.documentElement)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ページが見つかりません｜よりそいコネクト</title>
+  <meta name="robots" content="noindex">
+
+  <!-- ファビコン -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <style>
+    .notfound { text-align: center; }
+    .notfound-code {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: var(--color-primary, #367E4C);
+      opacity: 0.35;
+      margin: 0 0 24px;
+    }
+    .notfound p { margin: 0 0 12px; }
+    .notfound-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="/" class="site-logo">よりそいコネクト</a>
+
+      <div class="fs-toggle" role="group" aria-label="文字サイズ変更">
+        <span class="fs-label">文字サイズ</span>
+        <button type="button" class="fs-btn is-active" data-fs="std" aria-pressed="true">標準</button>
+        <button type="button" class="fs-btn" data-fs="lg" aria-pressed="false">大</button>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="global-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
+        <ul>
+          <li><a href="/#services">サービス</a></li>
+          <li><a href="/#message">代表メッセージ</a></li>
+          <li><a href="/company/">会社概要</a></li>
+          <li><a href="/#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <p class="page-label">NOT FOUND</p>
+      <h1 class="page-title">ページが見つかりません</h1>
+    </div>
+
+    <section class="section">
+      <div class="container container-narrow notfound">
+        <p class="notfound-code" aria-hidden="true">404</p>
+        <p>お探しのページは、移動したか、公開を終了した可能性があります。</p>
+        <p>お手数ですが、トップページからお探しください。</p>
+        <div class="notfound-btns">
+          <a href="/" class="btn btn-large btn-primary">トップページへ</a>
+          <a href="/mieru-osouji/" class="btn btn-large btn-outline">みえる！おそうじ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <p class="footer-logo">よりそいコネクト</p>
+          <p class="footer-tagline">ひとりひとりに、まっすぐ寄り添う。</p>
+        </div>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <ul>
+            <li><a href="/">トップ</a></li>
+            <li><a href="/company/">会社概要</a></li>
+            <li><a href="/mieru-osouji/">みえる！おそうじ</a></li>
+            <li><a href="/#contact">お問い合わせ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-copy">© 2026 よりそいコネクト. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

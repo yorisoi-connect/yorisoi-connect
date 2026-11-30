@@ -28,8 +28,7 @@
   <meta property="og:title" content="法人のお客様へ（空室清掃）｜みえる！おそうじ（料金・サービス内容）">
   <meta property="og:description" content="みえる！おそうじは、不動産管理会社さま・オーナーさまからの空室清掃を承っています。内見で目に入る水まわり・床・窓・建具を中心に仕上げます。広さ（㎡）ごとの税込料金、仕上がりは立ち会いか写真で確認できます。">
   <meta property="og:url" content="https://yorisoi-connect.com/mieru-osouji/business/">
-  <!-- TODO 画像：OGP画像。専用画像ができたら差し替え（トップページと同じ仮画像） -->
-  <meta property="og:image" content="https://yorisoi-connect.com/assets/images/ogp.png">
+  <meta property="og:image" content="https://yorisoi-connect.com/mieru-osouji/assets/img/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -282,7 +281,8 @@
           <h3>鍵のお受け渡し</h3>
           <p>キーボックスなどで、事前にお受け取りします。難しい場合は、作業当日にお受け取りします。</p>
           <h3>お支払い</h3>
-          <p>作業当日に、現金・クレジットカード・銀行振込・QR決済でお支払いをお願いしています。</p>
+          <!-- CASH-ONLY: 戻すときは下の1行を <p>作業当日に、現金・クレジットカード・銀行振込・QR決済でお支払いをお願いしています。</p> にする -->
+          <p>作業当日に、現金でお支払いをお願いしています。</p>
           <p>継続してご依頼いただける場合は、お支払いの方法についてもご相談ください。</p>
           <h3>保険</h3>
           <p>損害賠償保険に加入しています。</p>
@@ -337,7 +337,7 @@
           <p class="footer-operator-name">運営：<a href="/company/">よりそいコネクト</a></p>
           <ul>
             <li><a href="/company/">会社概要</a></li>
-            <li><a href="/moshimoshi-call/">もしもしコール</a></li>
+            <!-- OMIT(moshimoshi-call): 復元時はコメントを外す <li><a href="/moshimoshi-call/">もしもしコール</a></li> -->
             <li><a href="/mieru-osouji/terms/">利用規約</a></li>
             <li><a href="/mieru-osouji/privacy/">プライバシーポリシー</a></li>
             <li><a href="/mieru-osouji/law/">特定商取引法にもとづく表示</a></li>

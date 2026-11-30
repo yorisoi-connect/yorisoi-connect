@@ -641,6 +641,19 @@
   }
 }
 
+/* 支払い方法が1つだけのとき（2026-11-30 現金のみ。CASH-ONLY：戻したら消してよい） */
+.pay-methods.pay-methods-single {
+  grid-template-columns: minmax(0, 150px);
+  justify-content: center;
+}
+
+.pay-note {
+  margin: 16px 0 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-deep);
+}
+
 /* --------------------------------------------------------------------------
    8. そのほか（戻るリンクなど）
    -------------------------------------------------------------------------- */

@@ -17,8 +17,7 @@
   <meta property="og:title" content="利用規約｜みえる！おそうじ">
   <meta property="og:description" content="みえる！おそうじ（ハウスクリーニング）の利用規約です。">
   <meta property="og:url" content="https://yorisoi-connect.com/mieru-osouji/terms/">
-  <!-- TODO 画像：OGP画像。専用画像ができたら差し替え（トップページと同じ仮画像） -->
-  <meta property="og:image" content="https://yorisoi-connect.com/assets/images/ogp.png">
+  <meta property="og:image" content="https://yorisoi-connect.com/mieru-osouji/assets/img/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,7 +153,8 @@
           <h2>第4条（お支払い）</h2>
           <ol class="terms-list">
             <li>お支払いは、作業当日、作業が終わったあとにお願いします。</li>
-            <li>お支払い方法は、現金・クレジットカード・銀行振込・QR決済です。銀行振込の手数料は、お客様のご負担となります。</li>
+            <!-- CASH-ONLY: 戻すときは下の1行を <li>お支払い方法は、現金・クレジットカード・銀行振込・QR決済です。銀行振込の手数料は、お客様のご負担となります。</li> にする -->
+            <li>お支払い方法は、現金のみです。</li>
             <li>法人のお客様で継続してご依頼いただく場合は、ご相談のうえ、お支払いの時期と方法を別に決めることができます。</li>
           </ol>
           <h2>第5条（キャンセル・日程変更）</h2>
@@ -241,7 +241,7 @@
           <p class="footer-operator-name">運営：<a href="/company/">よりそいコネクト</a></p>
           <ul>
             <li><a href="/company/">会社概要</a></li>
-            <li><a href="/moshimoshi-call/">もしもしコール</a></li>
+            <!-- OMIT(moshimoshi-call): 復元時はコメントを外す <li><a href="/moshimoshi-call/">もしもしコール</a></li> -->
             <li><a href="/mieru-osouji/terms/">利用規約</a></li>
             <li><a href="/mieru-osouji/privacy/">プライバシーポリシー</a></li>
             <li><a href="/mieru-osouji/law/">特定商取引法にもとづく表示</a></li>

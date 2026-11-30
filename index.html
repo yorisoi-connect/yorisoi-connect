@@ -5,14 +5,22 @@
   <!-- html.js付与（JS動作時のみ出現アニメを有効化）＋文字サイズ設定（標準/大）の復元 -->
   <script>(function(d){d.className+=" js";try{if(localStorage.getItem("mc-fs")==="lg")d.className+=" fs-lg"}catch(e){}})(document.documentElement)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- OMIT(moshimoshi-call): 復元時は下の2行を元に戻す
   <title>よりそいコネクト | 定期電話サービス・ハウスクリーニング</title>
   <meta name="description" content="よりそいコネクトは、高齢者向けの定期電話サービス「もしもしコール」と、ハウスクリーニング「みえる！おそうじ」を運営しています。">
+  -->
+  <title>よりそいコネクト | ハウスクリーニング</title>
+  <meta name="description" content="よりそいコネクトは、葛飾区のハウスクリーニング「みえる！おそうじ」を運営しています。">
   <link rel="canonical" href="https://yorisoi-connect.com/">
 
   <!-- OGP -->
   <meta property="og:type" content="website">
+  <!-- OMIT(moshimoshi-call): 復元時は下の2行を元に戻す
   <meta property="og:title" content="よりそいコネクト|定期電話サービス・ハウスクリーニング">
   <meta property="og:description" content="高齢者向けの定期電話サービス「もしもしコール」と、ハウスクリーニング「みえる！おそうじ」を運営しています。">
+  -->
+  <meta property="og:title" content="よりそいコネクト|ハウスクリーニング">
+  <meta property="og:description" content="葛飾区のハウスクリーニング「みえる！おそうじ」を運営しています。">
   <meta property="og:url" content="https://yorisoi-connect.com/">
   <meta property="og:site_name" content="よりそいコネクト">
   <meta property="og:image" content="https://yorisoi-connect.com/assets/images/ogp.png">
@@ -27,6 +35,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <!-- 構造化データ: Organization -->
+  <!-- OMIT(moshimoshi-call): 復元時は description を「高齢者向けの定期電話サービス「もしもしコール」と、ハウスクリーニング「みえる！おそうじ」を運営。」に戻す -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +43,7 @@
     "name": "よりそいコネクト",
     "url": "https://yorisoi-connect.com/",
     "logo": "https://yorisoi-connect.com/icon-512.png",
-    "description": "高齢者向けの定期電話サービス「もしもしコール」と、ハウスクリーニング「みえる！おそうじ」を運営。",
+    "description": "葛飾区のハウスクリーニング「みえる！おそうじ」を運営。",
     "email": "info@yorisoi-connect.com",
     "telephone": "+81-3-6822-5257",
     "founder": {"@type": "Person", "name": "戸梶 凌"},
@@ -470,6 +479,7 @@
       --glow: rgba(0, 0, 0, 0.25);
     }
     .contact-line:hover { background: var(--color-bg-green); }
+    .service-grid-single { grid-template-columns: minmax(0, 500px); justify-content: center; }
     .contact-items + .contact-items { margin-top: 20px; }
     .contact-items-single { grid-template-columns: minmax(0, 370px); justify-content: center; }
 
@@ -563,11 +573,14 @@
             <span class="line hero-anim" style="--d: 0.08s"><em>よりそいコネクト</em></span>
           </h1>
           <p class="hero-sub hero-anim" style="--d: 0.2s">
+            <!-- OMIT(moshimoshi-call): 復元時は下の2行を元に戻す
             高齢者向けの定期電話サービス<span class="nw">「もしもしコール」</span>と、<br>
             ハウスクリーニング<span class="nw">「みえる！おそうじ」</span>を運営しています。
+            -->
+            葛飾区のハウスクリーニング<span class="nw">「みえる！おそうじ」</span>を<br>運営しています。
           </p>
           <div class="hero-btns hero-anim" style="--d: 0.32s">
-            <a href="/moshimoshi-call/" class="btn btn-large hero-btn">もしもしコール</a>
+            <!-- OMIT(moshimoshi-call): 復元時はコメントを外す <a href="/moshimoshi-call/" class="btn btn-large hero-btn">もしもしコール</a> -->
             <a href="/mieru-osouji/" class="btn btn-large hero-btn">みえる！おそうじ</a>
           </div>
         </div>
@@ -580,7 +593,8 @@
       <div class="container">
         <p class="section-eyebrow fade-in">OUR SERVICES</p>
         <h2 class="section-title wipe">サービスのご案内</h2>
-        <div class="service-grid stagger">
+        <div class="service-grid service-grid-single stagger"><!-- OMIT(moshimoshi-call): 1枚だけのため中央寄せ -->
+          <!-- OMIT(moshimoshi-call): 復元時はコメントを外し、上の service-grid から service-grid-single を外す
           <a href="/moshimoshi-call/" class="service-card rise">
             <div class="service-card-img">
               <img src="/moshimoshi-call/assets/images/hero.png" alt="笑顔で電話をする高齢女性の写真" width="1537" height="1023" loading="lazy">
@@ -593,6 +607,7 @@
               <span class="btn btn-outline btn-arrow">詳しく見る</span>
             </div>
           </a>
+          -->
           <a href="/mieru-osouji/" class="service-card rise">
             <div class="service-card-img">
               <!-- TODO 画像：みえる！おそうじの写真ができたら <img> に差し替え -->
@@ -641,7 +656,8 @@
         <p class="section-lead fade-in">
           サービスに関するご質問・ご相談はお気軽にお問合せください。
         </p>
-        <div class="contact-items stagger">
+        <div class="contact-items contact-items-single stagger"><!-- OMIT(moshimoshi-call): 1つだけのため中央寄せ -->
+          <!-- OMIT(moshimoshi-call): 復元時はコメントを外し、上の contact-items から contact-items-single を外す
           <div class="contact-item rise">
             <span class="contact-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M17.5 10.5s-3.5-2.2-3.5-4.6a1.9 1.9 0 0 1 3.5-1 1.9 1.9 0 0 1 3.5 1c0 2.4-3.5 4.6-3.5 4.6z" fill="#fff" stroke="none"/></svg>
@@ -653,6 +669,7 @@
               <a href="tel:0368225257">03-6822-5257</a>
             </span>
           </div>
+          -->
           <div class="contact-item rise">
             <span class="contact-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="#fff" stroke="#367E4C" stroke-width="0.8" stroke-linejoin="round"><g transform="translate(13 14.6) rotate(42) scale(0.9)"><rect x="-6.6" y="-5.4" width="2.8" height="7" rx="1.4" transform="rotate(-30 -5.2 1)"/><rect x="-4.8" y="-8.8" width="2.8" height="10" rx="1.4"/><rect x="-2.3" y="-10.2" width="2.8" height="11" rx="1.4"/><rect x="0.2" y="-9.6" width="2.8" height="11" rx="1.4"/><rect x="2.7" y="-7.8" width="2.8" height="9" rx="1.4"/><path d="M-3.4 4V8.6Q-3.4 10 -2 10H2Q3.4 10 3.4 8.6V4Z"/><path d="M-7.2-1.6Q-3.5-3 0-1.6T7-1.6L7.2 6Q3.6 7.6 0 6T-7.4 6Z"/></g><path stroke="none" d="M5.5 2c.4 2.1 1.2 2.9 3.3 3.3-2.1.4-2.9 1.2-3.3 3.3-.4-2.1-1.2-2.9-3.3-3.3 2.1-.4 2.9-1.2 3.3-3.3zM3 10.5c.2 1.1.6 1.5 1.7 1.7-1.1.2-1.5.6-1.7 1.7-.2-1.1-.6-1.5-1.7-1.7 1.1-.2 1.5-.6 1.7-1.7z"/></svg>
@@ -692,7 +709,7 @@
           <ul>
             <li><a href="/">トップ</a></li>
             <li><a href="/company/">会社概要</a></li>
-            <li><a href="/moshimoshi-call/">もしもしコール</a></li>
+            <!-- OMIT(moshimoshi-call): 復元時はコメントを外す <li><a href="/moshimoshi-call/">もしもしコール</a></li> -->
             <li><a href="/mieru-osouji/">みえる！おそうじ</a></li>
             <li><a href="/#contact">お問い合わせ</a></li>
           </ul>
