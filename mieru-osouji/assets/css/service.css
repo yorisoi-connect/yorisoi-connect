@@ -2476,6 +2476,18 @@ html:not(.js) .price-jump {
   font-weight: 700;
 }
 
+/* 特定商取引法の表示（2026-11-30）：見出しが長いので幅を広げ、スマホでは縦に積む */
+.policy-contact--law > div {
+  grid-template-columns: 10em minmax(0, 1fr);
+}
+
+@media (max-width: 600px) {
+  .policy-contact--law > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
 .policy-date {
   margin-top: 40px;
   text-align: right;
