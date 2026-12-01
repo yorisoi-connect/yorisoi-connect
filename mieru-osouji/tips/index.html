@@ -3,41 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <!--
-    ======================================================================
-    準備中ページ（2026-11-21）
-      LINE のリッチメニューのリンク先。中身ができるまで準備中の表示にしている。
-      作りは /mieru-osouji/ の準備中トップと同じ（見た目は assets/css/coming-soon.css）
-    ======================================================================
+    豆知識の一覧（2026-11-30 作成）。記事を足したら、下の .post-list の先頭にカードを1枚足す（新しい順）。
+    作り方は /mieru-osouji/blog/_template/index.html の先頭を参照
+    検索・カテゴリの絞り込みは assets/js/tips-filter.js（ページの中だけで動く。サーバーはいらない）
+      - カードの data-cat は下のカテゴリボタンの data-cat と同じ名前にする（osouji / basics / hack / aircon / kitchen / bath / toilet / washbasin / washer / window / floor / entrance / other）
+      - data-keywords に、タイトルにない言葉を空白区切りで入れておくと検索で見つかる（カタカナ・ひらがなは区別しない）
+      - 記事のないカテゴリのボタンは自動で隠れる。新しいカテゴリを作るときはボタンを1つ足す
+      - ?cat=aircon のように URL で開くと、そのカテゴリを選んだ状態で表示される（サービスページからのリンク用）
   -->
   <!-- 公開時に削除：この1行を消すと検索エンジンに載るようになる -->
   <meta name="robots" content="noindex">
   <script>(function(d){d.className+=" js"})(document.documentElement)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>お掃除のコツ（準備中）｜みえる！おそうじ｜よりそいコネクト</title>
-  <meta name="description" content="みえる！おそうじの「お掃除のコツ」のページは、ただいま準備中です。ご相談・お見積りはお電話で受け付けています。">
+  <title>おそうじの豆知識｜みえる！おそうじ｜よりそいコネクト</title>
+  <meta name="description" content="ご自宅でできるお掃除のやり方などをまとめています。大掃除の順番、黒カビや排水溝のお掃除、洗剤の選び方まで、カテゴリやキーワードで探せます。">
   <link rel="canonical" href="https://yorisoi-connect.com/mieru-osouji/tips/">
 
   <!-- OGP -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="みえる！おそうじ">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:title" content="お掃除のコツ（準備中）｜みえる！おそうじ">
-  <meta property="og:description" content="みえる！おそうじの「お掃除のコツ」のページは、ただいま準備中です。ご相談・お見積りはお電話で受け付けています。">
+  <meta property="og:title" content="おそうじの豆知識｜みえる！おそうじ｜よりそいコネクト">
+  <meta property="og:description" content="ご自宅でできるお掃除のやり方などをまとめています。大掃除の順番、黒カビや排水溝のお掃除、洗剤の選び方まで、カテゴリやキーワードで探せます。">
   <meta property="og:url" content="https://yorisoi-connect.com/mieru-osouji/tips/">
   <meta property="og:image" content="https://yorisoi-connect.com/mieru-osouji/assets/img/ogp.png">
   <meta name="twitter:card" content="summary_large_image">
-
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
-  <!-- 丸ゴシック（ヒーロー見出しと「4つのみえる」「作業の流れ」の番号用）。text= で使う文字だけ読み込んで軽くしている。
-       見出しの文言を変えたら、ここの text= も同じ文字にそろえること（ない文字だけ別の書体になる） -->
-  <!-- ?v= はブラウザに古いCSSを使わせないための番号。style.css を変えたら日付などに書き換える -->
+  <!-- ?v= はブラウザに古いCSSを使わせないための番号。CSS を変えたら日付などに書き換える -->
   <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261123n">
   <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261124c">
-  <link rel="stylesheet" href="/mieru-osouji/assets/css/coming-soon.css?v=20261124a">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/blog.css?v=20261201d">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
   <script>
@@ -48,35 +47,56 @@
   </script>
 </head>
 <body>
-  <!-- アイコン置き場。各セクションから <svg><use href="#i-名前"/></svg> で呼び出す
-       （線の色・太さは呼び出し側の CSS で指定する） -->
+  <!-- アイコン置き場。<svg><use href="#i-名前"/></svg> で呼び出す（トップページと同じ図形） -->
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.6-2.5h6.8L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
     <symbol id="i-aircon" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="8" rx="2"/><path d="M5.5 10.5h13"/><path d="M8 16v2.5M12 16v4M16 16v2.5"/></symbol>
-    <symbol id="i-kitchen" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><circle cx="8" cy="12.5" r="3"/><circle cx="16" cy="12.5" r="3"/><path d="M8 8.5v1M8 15.5v1M4 12.5h1M11 12.5h1M16 8.5v1M16 15.5v1M12 12.5h1M19 12.5h1"/></symbol>
-    <symbol id="i-hood" viewBox="0 0 24 24"><path d="M9.5 3h5v5.5l6 5.5h-17l6-5.5z"/><path d="M3.5 14v2h17v-2"/><path d="M8 19.5h.01M12 19.5h.01M16 19.5h.01"/></symbol>
     <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6.5a2.5 2.5 0 0 1 4.5-1.5"/><path d="M7 19l-1 2M17 19l1 2"/></symbol>
+    <symbol id="i-kitchen" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><circle cx="8" cy="12.5" r="3"/><circle cx="16" cy="12.5" r="3"/><path d="M8 8.5v1M8 15.5v1M4 12.5h1M11 12.5h1M16 8.5v1M16 15.5v1M12 12.5h1M19 12.5h1"/></symbol>
     <symbol id="i-sink" viewBox="0 0 24 24"><path d="M3 12h18v1.5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path d="M12 12V6h4"/><path d="M9 12v-1.5"/></symbol>
     <symbol id="i-toilet" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="6" rx="1"/><path d="M4 9h16a4 4 0 0 1-4 5H8a4 4 0 0 1-4-5z"/><path d="M9 14l-1 7h8l-1-7"/></symbol>
     <symbol id="i-washer" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13.5" r="4.5"/><path d="M7.5 6.5h.01M10.5 6.5h.01"/></symbol>
-    <symbol id="i-floor" viewBox="0 0 24 24"><path d="M2.5 18l4-11h15l-4 11z"/><path d="M8 18l4-11M13 18l4-11"/></symbol>
     <symbol id="i-window" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18"/><path d="M14 10.5v3"/></symbol>
-    <symbol id="i-balcony" viewBox="0 0 24 24"><rect x="2" y="5.5" width="20" height="2" rx="1"/><path d="M4.5 7.5v8.5M9 7.5v8.5M15 7.5v8.5M19.5 7.5v8.5"/><path d="M2 16h20M2 19h20"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15 12v2"/></symbol>
-    <symbol id="i-room" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 13h7v8"/><path d="M14 21a5 5 0 0 1 5-5"/><path d="M14 3v5"/></symbol>
-    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
-    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V12l2-5h12l2 5v4.5z"/><path d="M4 12h16"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
-    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
-    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.6-2.5h6.8L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-floor" viewBox="0 0 24 24"><path d="M2.5 18l4-11h15l-4 11z"/><path d="M8 18l4-11M13 18l4-11"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8z"/><path d="M18 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 15.5a5.5 5.5 0 1 1 6 0V18H9z"/><path d="M9.5 21h5"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="18" rx="1"/><path d="M15 11.5h.01"/><path d="M3 21h18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
   </svg>
 
-  <!-- ヘッダー：準備中はメニューを置かず、ロゴと電話だけ -->
-  <header class="site-header cs-header" id="site-header">
+  <header class="site-header" id="site-header">
     <div class="header-inner">
       <div class="brand">
+        <!-- TODO 画像：ロゴ。assets/img/logo.svg ができたら <img> に差し替え（トップページと同じ） -->
         <a href="/mieru-osouji/" class="site-logo">みえる！おそうじ</a>
       </div>
+
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="global-nav">
+        <svg class="hamburger-icon" viewBox="0 0 28 19" aria-hidden="true"><rect x="0" y="0" width="28" height="3" rx="1.5"/><rect x="0" y="8" width="28" height="3" rx="1.5"/><rect x="0" y="16" width="28" height="3" rx="1.5"/></svg>
+      </button>
+
+      <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
+        <ul class="nav-main">
+          <li><a href="/mieru-osouji/service/">サービス一覧</a></li>
+          <li><a href="/mieru-osouji/business/">法人のお客様へ</a></li>
+        </ul>
+        <ul class="nav-sub">
+          <li><a href="/mieru-osouji/#price">料金プラン</a></li>
+          <li><a href="/mieru-osouji/#cases">作業事例</a></li>
+          <li><a href="/mieru-osouji/#faq">よくある質問</a></li>
+          <li><a href="/mieru-osouji/tips/">おそうじの豆知識</a></li>
+          <li><a href="/mieru-osouji/blog/">ブログ</a></li>
+        </ul>
+        <ul class="nav-cta-list">
+          <li class="nav-cta"><a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line">LINEで相談する</a></li>
+          <li class="nav-cta"><a href="tel:08029685824" class="btn btn-outline">電話する</a></li>
+        </ul>
+      </nav>
+
       <div class="header-cta">
         <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line btn-small">LINEで相談</a>
         <a href="tel:08029685824" class="btn btn-outline btn-small">電話する</a>
@@ -84,22 +104,492 @@
     </div>
   </header>
 
-  <main class="price-page">
-    <div class="page-hero cs-sub-hero">
+  <main class="price-page post-page tips-page">
+    <div class="page-hero tips-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="パンくずリスト">
-          <ol><li><a href="/mieru-osouji/">みえる！おそうじ</a></li><li aria-current="page">お掃除のコツ</li></ol>
+          <ol><li><a href="/mieru-osouji/">みえる！おそうじ</a></li><li aria-current="page">おそうじの豆知識</li></ol>
         </nav>
-        <p class="cs-badge">ただいま準備中です</p>
-        <h1 class="page-title">お掃除のコツ</h1>
-        <div class="cs-sub-text">
-          <p>このページは準備中です。公開まで、もうしばらくお待ちください。</p>
+        <h1 class="page-title">おそうじの豆知識</h1>
+        <div class="tips-lead fade-in">
+          <p><span class="nw">ご自宅でできる</span><span class="nw">お掃除のやり方などを</span><span class="nw">まとめています！</span></p>
+          <p><span class="nw">お掃除の際に見返せるように</span><span class="nw">ブックマークをして</span><span class="nw">ご利用ください。</span></p>
         </div>
-        <p class="cs-back"><a href="/mieru-osouji/" class="btn btn-outline btn-back">みえる！おそうじのトップへ<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></a></p>
+
+        <!-- 検索（JSが動くときだけ表示） -->
+        <form class="tips-search" role="search" onsubmit="return false">
+          <label class="tips-search-box">
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <span class="visually-hidden">豆知識を検索</span>
+            <input type="search" id="tips-q" placeholder="キーワードで探す(例：カビ、フィルター)" autocomplete="off" enterkeyhint="search">
+          </label>
+        </form>
       </div>
     </div>
 
-    <!-- お問い合わせ（準備中は電話のみ。もしもしコールの担当者直通の携帯を仮で使う） -->
+    <section class="section tips-section" data-ga-section="tips_list">
+      <div class="container">
+        <!-- カテゴリ（JSが動くときだけ表示。記事のないカテゴリは自動で隠れる） -->
+        <div class="tips-cats" role="group" aria-label="カテゴリで絞り込む">
+          <button type="button" class="tips-cat is-active" data-cat="all" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>すべて</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="osouji" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span>大掃除</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="basics" aria-pressed="false"><svg aria-hidden="true"><use href="#i-book"/></svg><span>基本のコツ</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="hack" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bulb"/></svg><span>ライフハック</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="aircon" aria-pressed="false"><svg aria-hidden="true"><use href="#i-aircon"/></svg><span>エアコン</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="kitchen" aria-pressed="false"><svg aria-hidden="true"><use href="#i-kitchen"/></svg><span>キッチン</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="bath" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bath"/></svg><span>浴室</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="toilet" aria-pressed="false"><svg aria-hidden="true"><use href="#i-toilet"/></svg><span>トイレ</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="washbasin" aria-pressed="false"><svg aria-hidden="true"><use href="#i-sink"/></svg><span>洗面所</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="washer" aria-pressed="false"><svg aria-hidden="true"><use href="#i-washer"/></svg><span>洗濯機</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="window" aria-pressed="false"><svg aria-hidden="true"><use href="#i-window"/></svg><span>窓・ベランダ</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="floor" aria-pressed="false"><svg aria-hidden="true"><use href="#i-floor"/></svg><span>床</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="entrance" aria-pressed="false"><svg aria-hidden="true"><use href="#i-door"/></svg><span>玄関</span><span class="tips-cat-count"></span></button>
+          <button type="button" class="tips-cat" data-cat="other" aria-pressed="false"><svg aria-hidden="true"><use href="#i-house"/></svg><span>そのほか</span><span class="tips-cat-count"></span></button>
+        </div>
+        <p class="tips-status" id="tips-status" aria-live="polite"></p>
+
+        <ul class="post-list" id="tips-list">
+          <li class="fade-in" data-cat="hack" data-keywords="植物 自然 エコ ヘチマ たわし ムクロジ サポニン 石けん 茶殻 米ぬか 畳 昔の知恵">
+            <a class="post-card" href="/mieru-osouji/tips/plants/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：ヘチマのたわしとムクロジの実</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-28">2026.12.28</time><span class="post-badge">ライフハック</span></p>
+                <h2 class="post-card-title">お掃除に役立つ植物</h2>
+                <p class="post-card-text">ヘチマのたわし、泡立つムクロジの実、茶殻、米ぬか。昔から使われてきた、植物の力です。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="hack" data-keywords="ライフハック 再利用 割りばし 割りばし棒 歯ブラシ 古布 ウエス 靴下 新聞紙 牛乳パック 節約 エコ">
+            <a class="post-card" href="/mieru-osouji/tips/reuse-tools/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：割りばし棒と古い歯ブラシ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-26">2026.12.26</time><span class="post-badge">ライフハック</span></p>
+                <h2 class="post-card-title">捨てる前に、掃除道具に</h2>
+                <p class="post-card-text">割りばし、古い歯ブラシ、着なくなったTシャツ。捨てる前に、最後にもうひと仕事してもらいましょう。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="entrance" data-keywords="玄関 たたき 土間 ドア ドアノブ 下駄箱 靴箱 におい 砂 新聞紙 茶殻">
+            <a class="post-card" href="/mieru-osouji/tips/entrance/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：玄関のたたき</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-24">2026.12.24</time><span class="post-badge">玄関</span></p>
+                <h2 class="post-card-title">玄関まわりのお掃除</h2>
+                <p class="post-card-text">ドア、下駄箱、たたきの順に。湿らせた新聞紙をまいて掃くと、砂ぼこりが舞いません。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="kitchen" data-keywords="冷蔵庫 棚 野菜室 パッキン におい 汚れ 電源 プラグ アルコール 食品 年末">
+            <a class="post-card" href="/mieru-osouji/tips/fridge/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：棚を外した冷蔵庫の中</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-22">2026.12.22</time><span class="post-badge">キッチン</span></p>
+                <h2 class="post-card-title">冷蔵庫のお手入れ</h2>
+                <p class="post-card-text">中身が少なくなるタイミングで。電源プラグを抜いて、棚とドアのパッキンまで拭きます。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="hack" data-keywords="すき間 ホコリ 冷蔵庫の下 家具のすき間 洗濯機の横 ストッキング ハンガー 静電気 ライフハック">
+            <a class="post-card" href="/mieru-osouji/tips/stocking-hanger/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：ストッキングをかぶせたハンガー</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-21">2026.12.21</time><span class="post-badge">ライフハック</span></p>
+                <h2 class="post-card-title">ストッキングとハンガーで、すき間のホコリ取り</h2>
+                <p class="post-card-text">冷蔵庫や家具のすき間は、ハンガーにかぶせたストッキングを差しこむと、ホコリをからめ取れます。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="other" data-keywords="電球 照明 シーリングライト カバー 虫 ホコリ 割れる やけど 感電 LED 交換">
+            <a class="post-card" href="/mieru-osouji/tips/light-bulb/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：照明のカバーを外したところ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-19">2026.12.19</time><span class="post-badge">そのほか</span></p>
+                <h2 class="post-card-title">照明・電球のお手入れと注意</h2>
+                <p class="post-card-text">点けたばかりの電球に、濡れた布で触るのは危険です。電源を切って、冷めてから拭きます。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="other" data-keywords="カーテン 洗濯 洗い方 レースカーテン 洗濯表示 フック カビ 結露 ほこり 大掃除">
+            <a class="post-card" href="/mieru-osouji/tips/curtain/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：たたんでネットに入れたカーテン</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-18">2026.12.18</time><span class="post-badge">そのほか</span></p>
+                <h2 class="post-card-title">カーテンの洗い方</h2>
+                <p class="post-card-text">まずは洗濯表示を確かめて。フックを外してたたみ、洗ったらそのままレールにかけて乾かします。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="window" data-keywords="網戸 ホコリ 黒ずみ 外さない スポンジ 掃除機 ブラシ 中性洗剤 ベランダ 窓">
+            <a class="post-card" href="/mieru-osouji/tips/screen-door/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：網戸をスポンジではさんで拭くところ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-16">2026.12.16</time><span class="post-badge">窓・ベランダ</span></p>
+                <h2 class="post-card-title">網戸は、外さずにお掃除できます</h2>
+                <p class="post-card-text">まず乾いたままホコリを取って、それから水ぶき。スポンジ2つではさむと、網目の汚れが落ちます。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="window" data-keywords="サッシ レール 溝 砂 ホコリ 割りばし ブラシ 網戸 窓ガラス 結露 カビ">
+            <a class="post-card" href="/mieru-osouji/tips/window-sash/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：窓サッシのレール</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-15">2026.12.15</time><span class="post-badge">窓・ベランダ</span></p>
+                <h2 class="post-card-title">窓サッシの掃除のしかた</h2>
+                <p class="post-card-text">いきなり水を流すと砂ぼこりが泥になります。乾いたまま砂を取ってから、水ぶきへ。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="washer" data-keywords="洗濯槽クリーナー 塩素系 酸素系 黒いカス ワカメ におい 糸くずフィルター 槽洗浄 ドラム式 縦型">
+            <a class="post-card" href="/mieru-osouji/tips/washing-machine/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：洗濯槽クリーナーと洗濯機</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-13">2026.12.13</time><span class="post-badge">洗濯機</span></p>
+                <h2 class="post-card-title">洗濯機（洗濯槽）の掃除のしかた</h2>
+                <p class="post-card-text">洗濯槽クリーナーは1〜2か月に1回。塩素系と酸素系のちがいと、ふだんのひと手間もまとめました。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="bath" data-keywords="浴室暖房乾燥機 フィルター ホコリ 乾きが悪い 換気扇 天井 衣類乾燥">
+            <a class="post-card" href="/mieru-osouji/tips/bathroom-dryer/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：浴室乾燥機のフィルター</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-12">2026.12.12</time><span class="post-badge">浴室</span></p>
+                <h2 class="post-card-title">浴室乾燥機のお手入れ</h2>
+                <p class="post-card-text">乾きが悪くなったら、まずフィルターのホコリを。電源を切ってから、外して掃除機をかけます。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="bath" data-keywords="鏡 ウロコ 水あか 白い汚れ くもり クエン酸 パック ラップ キッチンペーパー 浴室 洗面所">
+            <a class="post-card" href="/mieru-osouji/tips/mirror-citric-pack/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：クエン酸でパックした鏡</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-10">2026.12.10</time><span class="post-badge">浴室</span></p>
+                <h2 class="post-card-title">鏡のウロコは、クエン酸パックで</h2>
+                <p class="post-card-text">浴室の鏡の白いウロコは水あか。クエン酸水をしみこませたペーパーとラップでパックします。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="bath" data-keywords="カビ ゴムパッキン 目地 カビ取り剤 塩素系 パック ラップ キッチンペーパー 片栗粉 まぜるな危険">
+            <a class="post-card" href="/mieru-osouji/tips/black-mold-soak/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：ラップでパックしたゴムパッキン</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-09">2026.12.09</time><span class="post-badge">浴室</span></p>
+                <h2 class="post-card-title">落ちない黒カビは「つけ置き」で落とす</h2>
+                <p class="post-card-text">スプレーしてすぐ流しても落ちない黒カビは、キッチンペーパーとラップでパックすると効きます。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="bath" data-keywords="排水口 お風呂 髪の毛 ヘアキャッチャー ぬめり におい 流れが悪い 封水筒 トラップ">
+            <a class="post-card" href="/mieru-osouji/tips/bath-drain/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：浴室の排水溝の部品</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-07">2026.12.07</time><span class="post-badge">浴室</span></p>
+                <h2 class="post-card-title">浴室の排水溝の掃除のしかた</h2>
+                <p class="post-card-text">髪の毛を取ったら、その下の部品まで外して洗うと、においと流れの悪さがすっきりします。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="kitchen" data-keywords="コンロ 焦げ こびりつき IH ガラストップ 天板 ハガキ カード ヘラ 重曹 ライフハック">
+            <a class="post-card" href="/mieru-osouji/tips/stove-card-scraper/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：ハガキでコンロの焦げを取るところ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-06">2026.12.06</time><span class="post-badge">キッチン</span></p>
+                <h2 class="post-card-title">古いハガキで、コンロの焦げをこそげ取る</h2>
+                <p class="post-card-text">金属のヘラだと傷がつくガラストップやIHのこびりつきは、ハガキやいらないカードでこそげ落とします。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="kitchen" data-keywords="排水口 シンク ぬめり におい ゴミ受け ワントラップ 酸素系漂白剤 塩素系 つけ置き">
+            <a class="post-card" href="/mieru-osouji/tips/kitchen-drain/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：外したゴミ受けとワントラップ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-04">2026.12.04</time><span class="post-badge">キッチン</span></p>
+                <h2 class="post-card-title">キッチンの排水溝の掃除のしかた</h2>
+                <p class="post-card-text">ぬめりとにおいの元は、ゴミ受けの裏とその下の部品。外して、つけ置きで落とします。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="osouji" data-keywords="年末 段取り 順番 計画 スケジュール 手順 つけ置き 換気扇 効率">
+            <a class="post-card" href="/mieru-osouji/tips/year-end-cleaning-order/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：大掃除の道具をそろえたところ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-03">2026.12.03</time><span class="post-badge">大掃除</span></p>
+                <h2 class="post-card-title">大掃除は、この順番でやると無駄がありません</h2>
+                <p class="post-card-text">いらない物を減らす、つけ置きを先に仕込む、上から下へ。プロもこの順番で進めています。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="osouji" data-keywords="小掃除 大掃除 習慣 曜日 少しずつ 計画 年末 寒い 時短">
+            <a class="post-card" href="/mieru-osouji/tips/small-cleaning/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：小さなお掃除道具</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-12-01">2026.12.01</time><span class="post-badge">大掃除</span></p>
+                <h2 class="post-card-title">大掃除より「小掃除」</h2>
+                <p class="post-card-text">年末にまとめてやるより、ふだんから少しずつ。汚れは、時間がたつほど落ちにくくなります。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="kitchen" data-keywords="シンク ステンレス くすみ 水あか 白い汚れ ラップ クレンザー クエン酸 ピカピカ ライフハック">
+            <a class="post-card" href="/mieru-osouji/tips/sink-wrap/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：丸めたラップとシンク</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-30">2026.11.30</time><span class="post-badge">キッチン</span></p>
+                <h2 class="post-card-title">丸めたラップで、シンクがピカピカに</h2>
+                <p class="post-card-text">ステンレスのシンクのくすみや水あかは、くしゃっと丸めたラップでこすると落ちやすくなります。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="kitchen" data-keywords="電子レンジ 庫内 汚れ 蒸気 重曹 こびりつき におい ターンテーブル 突沸 発火">
+            <a class="post-card" href="/mieru-osouji/tips/microwave/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：電子レンジの庫内</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-28">2026.11.28</time><span class="post-badge">キッチン</span></p>
+                <h2 class="post-card-title">電子レンジのお手入れ</h2>
+                <p class="post-card-text">水を入れた耐熱容器を少しだけ温めて、蒸気で汚れをゆるめてから拭き取ります。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="entrance" data-keywords="靴箱 下駄箱 におい 湿気 カビ 靴 乾かす 新聞紙 重曹 換気 玄関">
+            <a class="post-card" href="/mieru-osouji/tips/shoe-cabinet/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：扉を開けた靴箱</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-27">2026.11.27</time><span class="post-badge">玄関</span></p>
+                <h2 class="post-card-title">靴箱のにおいをためないコツ</h2>
+                <p class="post-card-text">においの元は、靴にこもった湿気。しまう前に乾かして、ときどき扉を開けて風を通します。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="hack" data-keywords="シール はがし方 シール跡 のり ベタベタ ドライヤー 冷蔵庫 家具 子ども ライフハック">
+            <a class="post-card" href="/mieru-osouji/tips/sticker-dryer/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：ドライヤーでシールを温めるところ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-25">2026.11.25</time><span class="post-badge">ライフハック</span></p>
+                <h2 class="post-card-title">シールの跡は、ドライヤーで温めてはがす</h2>
+                <p class="post-card-text">冷蔵庫や家具に貼ったシールは、温めてのりをやわらかくすると、きれいにはがれます。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="washer" data-keywords="糸くずフィルター ゴミ取りネット 洗剤投入口 柔軟剤 ケース カビ ぬめり におい 排水フィルター ドラム式">
+            <a class="post-card" href="/mieru-osouji/tips/washer-filter/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：外した糸くずフィルター</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-24">2026.11.24</time><span class="post-badge">洗濯機</span></p>
+                <h2 class="post-card-title">糸くずフィルターと洗剤投入口のお手入れ</h2>
+                <p class="post-card-text">洗濯槽のお掃除の前に、まずはここから。5分でできて、においや黒いカスの予防になります。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="floor" data-keywords="カーペット ラグ じゅうたん 掃除機 毛並み 髪の毛 しみ こぼした 飲み物 たたく ダニ">
+            <a class="post-card" href="/mieru-osouji/tips/carpet/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：ラグに掃除機をかけるところ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-22">2026.11.22</time><span class="post-badge">床</span></p>
+                <h2 class="post-card-title">カーペット・ラグの掃除のしかた</h2>
+                <p class="post-card-text">掃除機は、ゆっくり、毛並みに逆らって。こぼしたしみは、こすらずにたたいて取ります。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="floor" data-keywords="床 フロアワイパー 掃除機 水ぶき 木目 ベタベタ 皮脂 ワックス 朝">
+            <a class="post-card" href="/mieru-osouji/tips/flooring/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：フローリングとフロアワイパー</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-20">2026.11.20</time><span class="post-badge">床</span></p>
+                <h2 class="post-card-title">フローリングの掃除のしかた</h2>
+                <p class="post-card-text">ホコリが舞う前にフロアワイパー、それから掃除機。水ぶきは、かたくしぼってから。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="hack" data-keywords="ペット 犬 猫 抜け毛 髪の毛 カーペット ソファ ラグ ゴム手袋 ライフハック">
+            <a class="post-card" href="/mieru-osouji/tips/pet-hair-gloves/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：ゴム手袋で集めたペットの毛</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-19">2026.11.19</time><span class="post-badge">ライフハック</span></p>
+                <h2 class="post-card-title">ゴム手袋でなでるだけで、ペットの毛が取れる</h2>
+                <p class="post-card-text">掃除機で取りきれないカーペットやソファの毛は、ゴム手袋をはめた手でなでると集まります。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="toilet" data-keywords="トイレ におい 臭い アンモニア 尿はね 床 壁 便座のすき間 換気扇 消臭">
+            <a class="post-card" href="/mieru-osouji/tips/toilet-smell/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：便器のまわりの床と壁</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-17">2026.11.17</time><span class="post-badge">トイレ</span></p>
+                <h2 class="post-card-title">トイレのにおいの元は、便器の外にもある</h2>
+                <p class="post-card-text">便器をきれいにしてもにおうときは、床・壁・便座のすき間を見てみてください。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="toilet" data-keywords="便器 便座 尿石 黄ばみ 黒ずみ 酸性 ノズル 温水洗浄便座 床 壁 におい アンモニア">
+            <a class="post-card" href="/mieru-osouji/tips/toilet/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：トイレの便座と便器</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-16">2026.11.16</time><span class="post-badge">トイレ</span></p>
+                <h2 class="post-card-title">トイレ掃除のしかた</h2>
+                <p class="post-card-text">上から下へ、きれいなところから汚れたところへ。黄ばみと黒ずみで、洗剤を使い分けます。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="basics" data-keywords="メラミンスポンジ 激落ち 使ってはいけない 傷 つや コーティング 塗装 フッ素加工 液晶 失敗">
+            <a class="post-card" href="/mieru-osouji/tips/melamine-ng/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：メラミンスポンジ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-14">2026.11.14</time><span class="post-badge">基本のコツ</span></p>
+                <h2 class="post-card-title">メラミンスポンジを使ってはいけない場所</h2>
+                <p class="post-card-text">水だけで汚れが落ちる便利なスポンジも、実は「とても細かいやすり」。使うと傷む場所があります。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="basics" data-keywords="掃除機 吸わない 吸引力 フィルター 紙パック ダストカップ ヘッド ブラシ 髪の毛 コードレス においがする">
+            <a class="post-card" href="/mieru-osouji/tips/vacuum-care/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：掃除機のヘッドの裏</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-13">2026.11.13</time><span class="post-badge">基本のコツ</span></p>
+                <h2 class="post-card-title">掃除機のお手入れ</h2>
+                <p class="post-card-text">吸いこみが弱くなったら、ゴミ捨て・フィルター・ヘッドの3か所を見てみてください。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="basics" data-keywords="お湯拭き 洗剤なし 手あか 皮脂 ベタベタ ドアノブ スイッチ テーブル 温める エコ 時短">
+            <a class="post-card" href="/mieru-osouji/tips/hot-water-wipe/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：お湯でしぼった布で拭くところ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-11">2026.11.11</time><span class="post-badge">基本のコツ</span></p>
+                <h2 class="post-card-title">洗剤を使わない「お湯拭き」</h2>
+                <p class="post-card-text">手あかや皮脂の汚れは、温めると落ちやすくなります。給湯器のお湯でしぼった布で拭くだけです。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="basics" data-keywords="毎日 習慣 ついで掃除 時短 コンロ 洗面台 水はね トイレ 床 5分">
+            <a class="post-card" href="/mieru-osouji/tips/daily-care/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：キッチンをひと拭きしているところ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-10">2026.11.10</time><span class="post-badge">基本のコツ</span></p>
+                <h2 class="post-card-title">毎日5分の「ついで」お手入れ</h2>
+                <p class="post-card-text">使ったら、その場でひと拭き。汚れがたまる前に落とすのが、いちばん楽なお掃除です。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="basics" data-keywords="ホコリ からぶき 水ぶき ハンディモップ はたき 静電気 テレビ 家具の上 照明 換気">
+            <a class="post-card" href="/mieru-osouji/tips/dust/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：ハンディモップで棚のホコリを取るところ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-08">2026.11.08</time><span class="post-badge">基本のコツ</span></p>
+                <h2 class="post-card-title">ホコリの掃除は「からぶき→水ぶき」</h2>
+                <p class="post-card-text">最初から水ぶきすると、ホコリが泥のようになって広がります。乾いたまま取るのが先です。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="basics" data-keywords="洗剤 アルカリ性 酸性 中性 塩素系 重曹 セスキ クエン酸 お酢 まぜるな危険 水あか 油汚れ 素材">
+            <a class="post-card" href="/mieru-osouji/tips/detergent/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：いろいろな洗剤</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-07">2026.11.07</time><span class="post-badge">基本のコツ</span></p>
+                <h2 class="post-card-title">洗剤の選び方</h2>
+                <p class="post-card-text">油汚れにはアルカリ性、水あかには酸性、カビには塩素系。汚れの性質と反対のものを選びます。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="aircon" data-keywords="暖房 効かない 寒い 風向き 下向き サーキュレーター 室外機 霜取り 電気代 冬">
+            <a class="post-card" href="/mieru-osouji/tips/aircon-heating/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：暖房運転中のエアコン</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-05">2026.11.05</time><span class="post-badge">エアコン</span></p>
+                <h2 class="post-card-title">エアコンの暖房の効きをよくするコツ</h2>
+                <p class="post-card-text">風向きは下向きに、室外機のまわりはすっきりと。暖房が急に止まるのは、故障ではないこともあります。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="basics" data-keywords="順番 流れ 上から下 奥から手前 からぶき 水ぶき 効率 時短 コツ">
+            <a class="post-card" href="/mieru-osouji/tips/cleaning-order/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：はたきとフロアワイパー</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-04">2026.11.04</time><span class="post-badge">基本のコツ</span></p>
+                <h2 class="post-card-title">お掃除の基本の順番</h2>
+                <p class="post-card-text">上から下、奥から手前、乾いたお掃除から濡れたお掃除へ。どの部屋でも同じです。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="bath" data-keywords="お風呂 黒カビ ゴムパッキン 目地 換気扇 カビ取り剤 塩素系 まぜるな危険 石けんカス エプロン 予防">
+            <a class="post-card" href="/mieru-osouji/tips/bathroom-mold/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：ゴムパッキンの黒カビ</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-02">2026.11.02</time><span class="post-badge">浴室</span></p>
+                <h2 class="post-card-title">お風呂の黒カビを増やさないコツ</h2>
+                <p class="post-card-text">入浴のあとの5分で、カビの増え方はかなり変わります。黒カビが出てしまったときの落とし方も。</p>
+              </div>
+            </a>
+          </li>
+          <li class="fade-in" data-cat="aircon" data-keywords="フィルター 掃除機 水洗い 電気代 冷えない 効きが悪い お掃除機能 ダストボックス におい 頻度">
+            <a class="post-card" href="/mieru-osouji/tips/aircon-filter/">
+              <!-- TODO 画像：一覧の写真（横長 3:2）。記事の先頭の写真と同じもの -->
+              <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：外したフィルター</span></div>
+              <div class="post-card-body">
+                <p class="post-meta"><time datetime="2026-11-01">2026.11.01</time><span class="post-badge">エアコン</span></p>
+                <h2 class="post-card-title">エアコンのフィルター掃除のやり方</h2>
+                <p class="post-card-text">使う時期は2週間に1回が目安です。掃除機と水洗いで、ご自分でもかんたんにできます。</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+
+        <!-- アフィリエイトの注釈（2026-12-01）。商品リンクを入れた記事には、記事の頭にも「PR」の表示を出している。
+             Amazonアソシエイトに参加したら、2文目のあとに決まった文言を足す：
+             「Amazonのアソシエイトとして、よりそいコネクトは適格販売により収入を得ています。」 -->
+        <p class="tips-pr-note">おそうじの豆知識では、記事の中でおすすめの商品をご紹介するときに、アフィリエイトプログラムを利用していることがあります。商品のリンクから購入されると、私たちに紹介料が入る場合があります。</p>
+
+        <!-- 見つからなかったとき -->
+        <div class="tips-empty" id="tips-empty" hidden>
+          <div class="ai-talk">
+            <div><figure class="ai-face" data-label="困った"><img src="/mieru-osouji/assets/images/ai/ai_trouble.webp" alt="" width="400" height="400" loading="lazy" onerror="this.parentNode.classList.add('is-missing')"></figure><p class="ai-name">アイ君</p></div>
+            <div class="ai-bubble"><span class="visually-hidden">アイ君：</span><p class="tips-empty-title">うーん、その言葉の豆知識は、まだないみたいです…</p></div>
+          </div>
+          <p>お掃除で気になっていることがあれば、LINEでもお気軽にご相談ください。</p>
+          <p class="tips-empty-btns">
+            <button type="button" class="btn btn-outline btn-small" id="tips-reset">すべての豆知識を見る</button>
+            <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line btn-small">LINEで相談する</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- お問い合わせ -->
     <section class="section section-dark" id="contact" data-ga-section="contact_cta">
       <div class="container">
         <p class="section-eyebrow fade-in">CONTACT</p>
@@ -108,11 +598,13 @@
         <div class="contact-btns fade-in">
           <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line">LINEで相談する</a>
           <a href="tel:08029685824" class="btn btn-ghost">
-            <svg aria-hidden="true"><use href="#i-tel"/></svg>080-2968-5824
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            080-2968-5824
           </a>
         </div>
         <p class="contact-meta">
           LINE 24時間受付中／お電話 9:00〜19:00<br>
+          LINEでのお問い合わせは返信にお時間をいただく場合がございます。（翌営業日中にはご返信いたします）<br>
           作業中は電話に出られない場合があります。その際は折り返しお電話します。
         </p>
       </div>
@@ -126,6 +618,17 @@
           <p class="footer-logo">みえる！おそうじ</p>
           <p>東京・千葉・埼玉・神奈川</p>
         </div>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <ul>
+            <li><a href="/mieru-osouji/service/">サービス一覧</a></li>
+            <li><a href="/mieru-osouji/business/">法人のお客様へ</a></li>
+            <li><a href="/mieru-osouji/#price">料金プラン</a></li>
+            <li><a href="/mieru-osouji/#cases">作業事例</a></li>
+            <li><a href="/mieru-osouji/#faq">よくある質問</a></li>
+            <li><a href="/mieru-osouji/tips/">おそうじの豆知識</a></li>
+            <li><a href="/mieru-osouji/blog/">ブログ</a></li>
+          </ul>
+        </nav>
         <div class="footer-operator">
           <p class="footer-operator-name">運営：<a href="/company/">よりそいコネクト</a></p>
           <ul>
@@ -141,7 +644,7 @@
     </div>
   </footer>
 
-  <!-- スマホ用 固定CTAバー（準備中は電話だけ） -->
+  <!-- スマホ用 固定CTAバー -->
   <div class="cta-bar">
     <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line">LINEで相談</a>
     <a href="tel:08029685824" class="btn btn-outline">電話する</a>
@@ -149,7 +652,8 @@
 
   <script src="/assets/js/site.js" defer></script>
   <script src="/mieru-osouji/assets/js/header.js?v=20261119" defer></script>
-  <script src="/mieru-osouji/assets/js/bubbles.js?v=20261105b" defer></script>
   <script src="/assets/js/analytics.js" defer></script>
+  <script src="/mieru-osouji/assets/js/motion.js?v=20261123a" defer></script>
+  <script src="/mieru-osouji/assets/js/tips-filter.js?v=20261201a" defer></script>
 </body>
 </html>

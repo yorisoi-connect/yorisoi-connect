@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!--
+  ============================================================
+  ブログ・おそうじの豆知識 記事テンプレート（2026-11-30）
+  ============================================================
+  ※ このフォルダ（_template）はアンダースコア始まりのため GitHub Pages では公開されません。
+
+  ■ 新しい記事の作り方
+  1. このファイルを次のどちらかにコピーする（スラッグは英小文字とハイフン）
+       ブログ        → mieru-osouji/blog/記事スラッグ/index.html
+       おそうじの豆知識  → mieru-osouji/tips/記事スラッグ/index.html
+  2. このコメントを、下の1行だけ残して消す
+       「○○の記事。作り方は /mieru-osouji/blog/_template/index.html の先頭を参照」
+  3. 【】で囲まれた箇所をすべて置き換える（Ctrl+F で「【」を検索すると漏れがない）
+       カテゴリ（.post-badge）の例：ブログ＝お知らせ・作業日記／おそうじの豆知識＝tips/index.html のカテゴリボタンと同じ名前（エアコン・浴室・基本のコツ…）
+       おそうじの豆知識でなくブログの記事なら、パンくずの「おそうじの豆知識」と /tips/ を「ブログ」と /blog/ にする
+  4. 関連サービスの枠（.post-service）は、記事に合うサービスがなければ消す。
+     アイコンは上のアイコン置き場にある名前を使う（ない場合はサービス詳細ページから symbol をコピー）
+  5. 一覧（blog/index.html か tips/index.html）の .post-list の先頭に、カード（<li class="fade-in">〜</li>）を1枚足す
+     豆知識のカードには data-cat（カテゴリ名）と data-keywords（検索用の言葉）をつける。くわしくは tips/index.html の先頭
+  6. 公開（noindex を外す）あとなら、/sitemap.xml に記事のURLを足す
+
+  ■ アイ君の吹き出し（2026-12-01）
+  - 下の見本（.ai-talk）をコピーして使う。img の src のファイル名を変えると絵が変わる（絵の一覧は blog.css の10章）。
+    新しい絵は、原画を assets/_chara_ai/（公開されない・git管理外）に置いて、400px の WebP にしたものを assets/images/ai/ に置く
+  - 1記事に2〜3回まで。はじめ（基本・困った）／途中のコツ（ひらめき）／注意（ストップ）／おわり（おじぎ）がおすすめ
+  - セリフは本文の言い直しにしない
+
+  ■ 商品紹介・アフィリエイト（2026-12-01）
+  - 商品を紹介するときは .product-card の枠を使う（下に見本あり）。リンクは rel="sponsored noopener" を必ずつける
+  - 商品リンクを入れた記事は、ページの頭の .post-pr（「PR この記事には広告…」）を必ず残す。
+    一覧の注釈だけでは足りない（2023年10月からのステマ規制、ASP・Amazonアソシエイトの規約）
+  - リンクは使うASPが決まるまで [AFFILIATE_AMAZON_キー] / [AFFILIATE_RAKUTEN_キー] のまま。grep "AFFILIATE_" で探して置き換える
+  - おすすめの理由は事実で書く。お店で実際に使っている道具なら「私たちも現場で使っています」と書ける（いちばん信用される）
+
+  ■ 書き方（みえる！おそうじの文章）
+  - 見出しや表をなぞる言い直しの文は書かない。最後はお店の声の一文（「お気軽にご相談ください」など）で終える
+  - 事実は正確に。自信のないことは書かない（洗剤の扱いなどの注意は .post-caution の枠に）
+  - 料金は記事に書かない（変わったときに直しもれが出るため）。関連サービスの枠から詳細ページへ案内する
+  ============================================================
+  -->
+  <!-- 公開時に削除：この1行を消すと検索エンジンに載るようになる -->
+  <meta name="robots" content="noindex">
+  <script>(function(d){d.className+=" js"})(document.documentElement)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【記事のタイトル】｜おそうじの豆知識｜みえる！おそうじ</title>
+  <meta name="description" content="【一覧と検索結果に出るひとこと（60字くらいまで）】">
+  <link rel="canonical" href="https://yorisoi-connect.com/mieru-osouji/tips/【記事スラッグ】/">
+
+  <!-- OGP -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="みえる！おそうじ">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="【記事のタイトル】｜おそうじの豆知識｜みえる！おそうじ">
+  <meta property="og:description" content="【一覧と検索結果に出るひとこと（60字くらいまで）】">
+  <meta property="og:url" content="https://yorisoi-connect.com/mieru-osouji/tips/【記事スラッグ】/">
+  <meta property="og:image" content="https://yorisoi-connect.com/mieru-osouji/assets/img/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+  <!-- ?v= はブラウザに古いCSSを使わせないための番号。CSS を変えたら日付などに書き換える -->
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261123n">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/service.css?v=20261124c">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/blog.css?v=20261201d">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "【記事のタイトル】",
+    "description": "【一覧と検索結果に出るひとこと（60字くらいまで）】",
+    "datePublished": "【2026-12-01】",
+    "dateModified": "【2026-12-01】",
+    "image": "https://yorisoi-connect.com/mieru-osouji/assets/img/ogp.png",
+    "author": {
+      "@type": "Organization",
+      "name": "みえる！おそうじ"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "よりそいコネクト"
+    },
+    "mainEntityOfPage": "https://yorisoi-connect.com/mieru-osouji/tips/【記事スラッグ】/"
+  }
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TG9KYK977N');
+  </script>
+</head>
+<body>
+  <!-- アイコン置き場。<svg><use href="#i-名前"/></svg> で呼び出す（トップページと同じ図形） -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.6-2.5h6.8L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-aircon" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="8" rx="2"/><path d="M5.5 10.5h13"/><path d="M8 16v2.5M12 16v4M16 16v2.5"/></symbol>
+    <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6.5a2.5 2.5 0 0 1 4.5-1.5"/><path d="M7 19l-1 2M17 19l1 2"/></symbol>
+    <symbol id="i-kitchen" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2"/><circle cx="8" cy="12.5" r="3"/><circle cx="16" cy="12.5" r="3"/><path d="M8 8.5v1M8 15.5v1M4 12.5h1M11 12.5h1M16 8.5v1M16 15.5v1M12 12.5h1M19 12.5h1"/></symbol>
+    <symbol id="i-toilet" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="6" rx="1"/><path d="M4 9h16a4 4 0 0 1-4 5H8a4 4 0 0 1-4-5z"/><path d="M9 14l-1 7h8l-1-7"/></symbol>
+    <symbol id="i-washer" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13.5" r="4.5"/><path d="M7.5 6.5h.01M10.5 6.5h.01"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18"/><path d="M14 10.5v3"/></symbol>
+    <symbol id="i-floor" viewBox="0 0 24 24"><path d="M2.5 18l4-11h15l-4 11z"/><path d="M8 18l4-11M13 18l4-11"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <!-- TODO 画像：ロゴ。assets/img/logo.svg ができたら <img> に差し替え（トップページと同じ） -->
+        <a href="/mieru-osouji/" class="site-logo">みえる！おそうじ</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="global-nav">
+        <svg class="hamburger-icon" viewBox="0 0 28 19" aria-hidden="true"><rect x="0" y="0" width="28" height="3" rx="1.5"/><rect x="0" y="8" width="28" height="3" rx="1.5"/><rect x="0" y="16" width="28" height="3" rx="1.5"/></svg>
+      </button>
+
+      <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
+        <ul class="nav-main">
+          <li><a href="/mieru-osouji/service/">サービス一覧</a></li>
+          <li><a href="/mieru-osouji/business/">法人のお客様へ</a></li>
+        </ul>
+        <ul class="nav-sub">
+          <li><a href="/mieru-osouji/#price">料金プラン</a></li>
+          <li><a href="/mieru-osouji/#cases">作業事例</a></li>
+          <li><a href="/mieru-osouji/#faq">よくある質問</a></li>
+          <li><a href="/mieru-osouji/tips/">おそうじの豆知識</a></li>
+          <li><a href="/mieru-osouji/blog/">ブログ</a></li>
+        </ul>
+        <ul class="nav-cta-list">
+          <li class="nav-cta"><a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line">LINEで相談する</a></li>
+          <li class="nav-cta"><a href="tel:08029685824" class="btn btn-outline">電話する</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line btn-small">LINEで相談</a>
+        <a href="tel:08029685824" class="btn btn-outline btn-small">電話する</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="price-page post-page">
+    <div class="page-hero post-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol><li><a href="/mieru-osouji/">みえる！おそうじ</a></li><li><a href="/mieru-osouji/tips/">おそうじの豆知識</a></li><li aria-current="page">【記事のタイトル】</li></ol>
+        </nav>
+        <p class="post-meta"><time datetime="【2026-12-01】">【2026.12.01】</time><span class="post-badge">【カテゴリ】</span></p>
+        <!-- 広告の表示：アフィリエイトリンクを入れた記事には必ず出す（ステマ規制・ASPの規約） -->
+        <p class="post-pr"><span class="post-pr-badge">PR</span>この記事には広告（アフィリエイトリンク）が含まれています。</p>
+        <h1 class="page-title post-title">【記事のタイトル】</h1>
+      </div>
+    </div>
+
+    <section class="section" data-ga-section="tips_article">
+      <div class="container">
+        <article class="post-body">
+        <!-- TODO 画像：記事の先頭の写真（横長 3:2） -->
+        <figure>
+          <div class="ph ph-3x2"><span class="ph-label"><svg aria-hidden="true"><use href="#i-camera"/></svg>写真：【写真の内容】</span></div>
+        </figure>
+        <p>【書き出しの段落】</p>
+
+        <h2>【小見出し】</h2>
+        <p>【本文】</p>
+
+        <!-- 手順があるときはこの形（番号は自動でつく）。いらなければ消す -->
+        <h2>【小見出し】</h2>
+        <ol class="post-steps">
+          <li>
+            <h3>【手順1】</h3>
+            <p>【説明】</p>
+          </li>
+          <li>
+            <h3>【手順2】</h3>
+            <p>【説明】</p>
+          </li>
+        </ol>
+
+        <!-- 注意の一文（洗剤の扱いなど）。いらなければ消す -->
+        <p class="post-caution">【注意】</p>
+
+        <!-- アイ君の吹き出し。1記事に2〜3回まで。絵の種類（basic / surprise / idea / stop / trouble / sad / recommend / bow / hello / shine / wipe / spray）は blog.css の10章。
+             アイ君を右に置くときは class に ai-talk-right、注意のときは ai-talk-caution を足す。
+             セリフは本文の言い直しにしない（本文にない、ひとことのコツや気持ちを書く） -->
+
+        <div class="ai-talk">
+          <div><figure class="ai-face" data-label="基本"><img src="/mieru-osouji/assets/images/ai/ai_basic_niko.webp" alt="" width="400" height="400" loading="lazy" onerror="this.parentNode.classList.add('is-missing')"></figure><p class="ai-name">アイ君</p></div>
+          <div class="ai-bubble"><span class="visually-hidden">アイ君：</span><p>【アイ君のセリフ】</p></div>
+        </div>
+
+        <!-- 商品紹介の枠（アフィリエイト）。商品を紹介しないときは、この枠と、ページの頭の .post-pr（広告の表示）を消す -->
+
+        <aside class="product-card fade-in">
+          <p class="product-label">おすすめの道具</p>
+          <div class="product-inner">
+            <!-- TODO 画像：商品の画像（ASPの商品リンクについている画像を使う。規約で自分で撮った写真が使えるかも確認） -->
+            <div class="ph ph-1x1 product-ph"><span class="ph-label">商品画像：【商品名】</span></div>
+            <div class="product-body">
+              <p class="product-maker">【メーカー名】</p>
+              <p class="product-name">【商品名】</p>
+              <p class="product-text">【おすすめの理由。使ったことのない商品を使ったように書かない】</p>
+              <p class="product-btns">
+                <a class="btn btn-outline btn-small product-btn product-btn-amazon" href="[AFFILIATE_AMAZON_【商品のキー 例：quickle-wiper】]" target="_blank" rel="sponsored noopener">Amazonで見る</a>
+                <a class="btn btn-outline btn-small product-btn product-btn-rakuten" href="[AFFILIATE_RAKUTEN_【商品のキー 例：quickle-wiper】]" target="_blank" rel="sponsored noopener">楽天市場で見る</a>
+              </p>
+              <p class="product-note">※価格や在庫は、リンク先でご確認ください。</p>
+            </div>
+          </div>
+        </aside>
+
+        <p>【お店の声の一文で終える】</p>
+
+        <a class="post-service fade-in" href="/mieru-osouji/service/【サービスのスラッグ】/">
+          <span class="post-service-icon"><svg aria-hidden="true"><use href="#【アイコン名 例：i-aircon】"/></svg></span>
+          <span class="post-service-text"><strong>【サービス名】</strong>【サービスのひとこと】</span>
+          <span class="post-service-arrow">料金・作業内容を見る →</span>
+        </a>
+
+        <p class="post-back"><a href="/mieru-osouji/tips/" class="btn btn-outline btn-small">おそうじの豆知識の一覧へ</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section class="section section-dark" id="contact" data-ga-section="contact_cta">
+      <div class="container">
+        <p class="section-eyebrow fade-in">CONTACT</p>
+        <h2 class="section-title wipe">ご相談・お見積り</h2>
+        <p class="section-lead fade-in">LINEまたはお電話で受け付けています。</p>
+        <div class="contact-btns fade-in">
+          <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line">LINEで相談する</a>
+          <a href="tel:08029685824" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            080-2968-5824
+          </a>
+        </div>
+        <p class="contact-meta">
+          LINE 24時間受付中／お電話 9:00〜19:00<br>
+          LINEでのお問い合わせは返信にお時間をいただく場合がございます。（翌営業日中にはご返信いたします）<br>
+          作業中は電話に出られない場合があります。その際は折り返しお電話します。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <p class="footer-logo">みえる！おそうじ</p>
+          <p>東京・千葉・埼玉・神奈川</p>
+        </div>
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <ul>
+            <li><a href="/mieru-osouji/service/">サービス一覧</a></li>
+            <li><a href="/mieru-osouji/business/">法人のお客様へ</a></li>
+            <li><a href="/mieru-osouji/#price">料金プラン</a></li>
+            <li><a href="/mieru-osouji/#cases">作業事例</a></li>
+            <li><a href="/mieru-osouji/#faq">よくある質問</a></li>
+            <li><a href="/mieru-osouji/tips/">おそうじの豆知識</a></li>
+            <li><a href="/mieru-osouji/blog/">ブログ</a></li>
+          </ul>
+        </nav>
+        <div class="footer-operator">
+          <p class="footer-operator-name">運営：<a href="/company/">よりそいコネクト</a></p>
+          <ul>
+            <li><a href="/company/">会社概要</a></li>
+            <!-- OMIT(moshimoshi-call): 復元時はコメントを外す <li><a href="/moshimoshi-call/">もしもしコール</a></li> -->
+            <li><a href="/mieru-osouji/terms/">利用規約</a></li>
+            <li><a href="/mieru-osouji/privacy/">プライバシーポリシー</a></li>
+            <li><a href="/mieru-osouji/law/">特定商取引法にもとづく表示</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 よりそいコネクト. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- スマホ用 固定CTAバー -->
+  <div class="cta-bar">
+    <a href="https://lin.ee/X21988f" target="_blank" rel="noopener" class="btn btn-line">LINEで相談</a>
+    <a href="tel:08029685824" class="btn btn-outline">電話する</a>
+  </div>
+
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/mieru-osouji/assets/js/header.js?v=20261119" defer></script>
+  <script src="/assets/js/analytics.js" defer></script>
+  <script src="/mieru-osouji/assets/js/motion.js?v=20261123a" defer></script>
+</body>
+</html>

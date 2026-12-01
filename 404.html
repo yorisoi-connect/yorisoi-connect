@@ -28,6 +28,16 @@
       opacity: 0.35;
       margin: 0 0 24px;
     }
+    /* アイ君（しょんぼり 2026-12-02）。絵は /mieru-osouji/assets/images/ai/ */
+    .notfound-ai {
+      display: block;
+      width: 180px;
+      height: auto;
+      margin: 0 auto 8px;
+    }
+    @media (max-width: 600px) {
+      .notfound-ai { width: 140px; }
+    }
     .notfound p { margin: 0 0 12px; }
     .notfound-btns {
       display: flex;
@@ -73,6 +83,7 @@
 
     <section class="section">
       <div class="container container-narrow notfound">
+        <img class="notfound-ai" src="/mieru-osouji/assets/images/ai/ai_sad.webp" alt="" width="400" height="400">
         <p class="notfound-code" aria-hidden="true">404</p>
         <p>お探しのページは、移動したか、公開を終了した可能性があります。</p>
         <p>お手数ですが、トップページからお探しください。</p>

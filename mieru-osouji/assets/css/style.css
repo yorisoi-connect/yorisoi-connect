@@ -2583,3 +2583,73 @@ html.js .flow-list .flow-item:nth-child(5)::before { transition-delay: 1.95s; }
     transition: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   21. アイ君（キャラクター 2026-12-02）
+   絵は assets/images/ai/○○.webp（400px・背景透明）。記事の吹き出しは blog.css の10章
+   -------------------------------------------------------------------------- */
+/* ファーストビュー：作業後の写真の右下で、床をふいている */
+.hero-ai {
+  position: absolute;
+  right: -30%;
+  bottom: -20%;
+  z-index: 2;
+  width: 50%;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(28, 52, 70, 0.12));
+}
+
+/* セクションの見出しの横（左右のすみ）に立たせる */
+.section-ai {
+  position: absolute;
+  top: -36px;
+  width: 150px;
+  height: auto;
+  pointer-events: none;
+}
+
+.section-ai-right {
+  right: 20px;
+}
+
+.section-ai-left {
+  left: 20px;
+}
+
+/* タブレット：写真が画面の端まで来るので、はみ出さないよう写真の内側に寄せる */
+@media (min-width: 601px) and (max-width: 1239px) {
+  .hero-ai {
+    right: -4%;
+    bottom: -22%;
+    width: 40%;
+  }
+}
+
+@media (max-width: 900px) {
+  .section-ai {
+    top: -28px;
+    width: 104px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-ai {
+    right: -8%;
+    bottom: -34%;
+    width: 54%;
+  }
+
+  /* スマホ：見出しにかからないよう、小さくしてすみに寄せる */
+  .section-ai {
+    top: -40px;
+    width: 76px;
+  }
+
+  .section-ai-right {
+    right: 4px;
+  }
+
+  .section-ai-left {
+    left: 4px;
+  }
+}

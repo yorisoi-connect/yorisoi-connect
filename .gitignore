@@ -1,2 +1,6 @@
 .claude/
 knowledge/
+
+# イラストの原画（大きい画像）。サイトでは縮小した WebP（assets/images/ai/）だけを使う。
+# 原画のバックアップは Windows のフォルダと Google ドライブにある
+mieru-osouji/assets/_chara_ai/

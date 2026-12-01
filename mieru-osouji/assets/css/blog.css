@@ -1,0 +1,901 @@
+/* ==========================================================================
+   みえる！おそうじ ブログ・豆知識用スタイル（2026-11-30 作成）
+   /mieru-osouji/blog/・/mieru-osouji/tips/ の一覧と記事で、style.css と service.css
+   （ページの頭・パンくず・写真の仮置き .ph）に追加して読み込む。
+   構成：一覧のカード / 記事の頭 / 記事の本文 / 手順 / 関連サービス / 一覧へ戻る / レスポンシブ
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 一覧のカード（写真・日付・カテゴリ・タイトル・ひとこと）
+   -------------------------------------------------------------------------- */
+.post-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.post-card .ph {
+  border-radius: 0;
+}
+
+.post-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 22px;
+}
+
+.post-card-title {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--color-deep);
+}
+
+.post-card-text {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--color-text-light);
+}
+
+@media (hover: hover) {
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .post-card:hover .post-card-title {
+    color: var(--color-accent-dark);
+  }
+}
+
+/* 日付とカテゴリ（一覧と記事の頭で共通） */
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 13px;
+  color: var(--color-text-light);
+}
+
+.post-badge {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: var(--radius-btn);
+  background: var(--color-accent-light);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-accent-dark);
+}
+
+/* 記事が少ないうちの「これから増やします」の一文 */
+.post-list-note {
+  margin-top: 40px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+/* --------------------------------------------------------------------------
+   2. 記事の頭（パンくず・日付・タイトル）
+   ページの頭（.page-hero）は service.css のものを使い、タイトルだけ記事向けに小さく左そろえ
+   -------------------------------------------------------------------------- */
+.post-hero {
+  padding-bottom: 48px;
+}
+
+.post-hero .post-meta {
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.post-title {
+  font-size: clamp(23px, 16px + 1.4vw, 32px);
+}
+
+/* --------------------------------------------------------------------------
+   3. 記事の本文
+   -------------------------------------------------------------------------- */
+.post-body {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.post-body > figure {
+  margin: 0 0 36px;
+}
+
+.post-body figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.post-body p {
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+.post-body p + p {
+  margin-top: 16px;
+}
+
+/* 小見出し：左ボーダー（.cond-flow h3 と同じ形） */
+.post-body h2 {
+  margin: 52px 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid var(--color-accent);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--color-deep);
+}
+
+.post-body h2 + figure {
+  margin: 0 0 20px;
+}
+
+.post-body a:not(.btn) {
+  color: var(--color-accent-dark);
+}
+
+/* 注意の一文（洗剤の扱いなど）：うすい青の面に入れる */
+.post-body .post-caution {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--color-bg-tint);
+  font-size: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   4. 手順（番号つき。トップの「作業の流れ」と同じからし色の番号）
+   -------------------------------------------------------------------------- */
+.post-steps {
+  margin: 20px 0;
+  counter-reset: step;
+}
+
+.post-steps li {
+  position: relative;
+  padding: 0 0 20px 52px;
+  counter-increment: step;
+}
+
+.post-steps li:last-child {
+  padding-bottom: 0;
+}
+
+.post-steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: -2px;
+  left: 0;
+  font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--color-number);
+}
+
+.post-steps h3 {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-deep);
+}
+
+.post-steps p {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   5. 関連サービス（記事の最後。アイコンつきの枠から詳細ページへ）
+   -------------------------------------------------------------------------- */
+.post-service {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 56px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.post-service-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--color-accent-light);
+}
+
+.post-service-icon svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--color-accent-dark);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.post-service-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-light);
+}
+
+.post-service-text strong {
+  display: block;
+  font-size: 17px;
+  color: var(--color-deep);
+}
+
+.post-service-arrow {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-accent-dark);
+}
+
+@media (hover: hover) {
+  .post-service:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. 一覧へ戻る
+   -------------------------------------------------------------------------- */
+.post-back {
+  margin-top: 48px;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   7. レスポンシブ
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .post-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .post-list {
+    grid-template-columns: 1fr;
+  }
+
+  .post-body h2 {
+    margin-top: 44px;
+    font-size: 18px;
+  }
+
+  .post-service {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .post-service-arrow {
+    width: 100%;
+    text-align: right;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. 豆知識一覧の検索・カテゴリ（assets/js/tips-filter.js と組み）
+   JS が動かないときは検索・カテゴリを出さず、全部のカードを見せる
+   -------------------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tips-search,
+.tips-cats,
+.tips-status {
+  display: none;
+}
+
+html.js .tips-search { display: block; }
+html.js .tips-cats { display: flex; }
+html.js .tips-status { display: block; }
+
+.tips-hero {
+  padding-bottom: 56px;
+}
+
+.tips-hero .section-lead {
+  margin-bottom: 0;
+}
+
+.tips-search {
+  max-width: 560px;
+  margin: 28px auto 0;
+}
+
+.tips-search-box {
+  position: relative;
+  display: block;
+}
+
+.tips-search-box svg {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--color-accent-dark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.tips-search-box input {
+  width: 100%;
+  height: 56px;
+  padding: 0 20px 0 52px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  font: inherit;
+  font-size: 16px;   /* 16px 未満だと iPhone で入力時に画面が拡大される */
+  color: var(--color-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tips-search-box input::placeholder {
+  color: #9AA3AC;
+}
+
+.tips-search-box input:focus {
+  outline: none;
+  border-color: var(--color-accent-dark);
+  box-shadow: 0 0 0 4px var(--color-accent-light), var(--shadow-card);
+}
+
+.tips-section {
+  padding-top: 48px;
+}
+
+/* カテゴリのボタン：アイコン＋名前＋件数。選んだものは紺の面 */
+.tips-cats {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tips-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-deep);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease);
+}
+
+.tips-cat svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--color-accent-dark);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tips-cat-count {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--color-accent-light);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  color: var(--color-accent-dark);
+}
+
+.tips-cat.is-active {
+  border-color: var(--color-deep);
+  background: var(--color-deep);
+  color: #fff;
+}
+
+.tips-cat.is-active svg {
+  stroke: #fff;
+}
+
+.tips-cat.is-active .tips-cat-count {
+  background: var(--color-primary);
+  color: var(--color-deep);
+}
+
+.tips-cat:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .tips-cat:not(.is-active):hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+}
+
+.tips-status {
+  margin: 28px 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-light);
+}
+
+/* 見つからなかったとき */
+.tips-empty {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 36px 24px;
+  border-radius: var(--radius-card);
+  background: var(--color-bg-tint);
+  font-size: 15px;
+  text-align: center;
+}
+
+.tips-empty-title {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-deep);
+}
+
+.tips-empty-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* スマホ：カテゴリは1行で横にスクロール（右端を少し見せて、続きがあるとわかるように） */
+@media (max-width: 600px) {
+  .tips-cats {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin: 0 -20px;
+    padding: 2px 20px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tips-cats::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tips-cat {
+    flex-shrink: 0;
+  }
+
+  .tips-search-box input {
+    height: 52px;
+  }
+
+  .tips-section {
+    padding-top: 36px;
+  }
+}
+
+/* display を指定した要素でも hidden 属性で隠れるように（JS の絞り込み用） */
+.tips-page [hidden] {
+  display: none !important;
+}
+
+/* 豆知識一覧の説明（2段落） */
+.tips-lead {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.9;
+  text-align: center;
+  color: var(--color-text-light);
+  word-break: auto-phrase;   /* スマホで「ます／す！」のように言葉の途中で切れないよう、文節で折り返す（Chrome系のみ） */
+}
+
+/* 記事の中の小さな見出し（「塩素系」「酸素系」など） */
+.post-body h3.post-sub {
+  margin: 24px 0 6px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-accent-dark);
+}
+
+@media (max-width: 600px) {
+  /* 入力文字は16px（iPhoneの拡大防止）のまま、例の文字だけ少し小さくして1行に収める */
+  .tips-search-box input {
+    padding-left: 46px;
+  }
+
+  .tips-search-box svg {
+    left: 17px;
+  }
+
+  .tips-search-box input::placeholder {
+    font-size: 14px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. 広告の表示と、商品紹介の枠（2026-12-01）
+   アフィリエイトリンクを入れた記事は、記事の頭に .post-pr を必ず出す（ステマ規制・ASPの規約）
+   -------------------------------------------------------------------------- */
+.post-pr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: -4px 0 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-light);
+}
+
+.post-pr-badge {
+  flex-shrink: 0;
+  padding: 0 7px;
+  border: 1px solid var(--color-text-light);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* 一覧の注釈 */
+.tips-pr-note {
+  max-width: 720px;
+  margin: 48px auto 0;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+/* 商品紹介の枠 */
+.product-card {
+  margin: 32px 0;
+  padding: 20px 22px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.product-label {
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent-dark);
+}
+
+.post-body .product-label {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.product-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.product-ph {
+  flex-shrink: 0;
+  width: 132px;
+}
+
+.product-ph .ph-label {
+  font-size: 11px;
+}
+
+.product-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-body .product-maker {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-light);
+}
+
+.post-body .product-name {
+  margin-top: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-deep);
+}
+
+.post-body .product-text {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.post-body .product-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.product-btn {
+  min-width: 150px;
+  justify-content: center;
+}
+
+/* 通販サイトのボタン：ブランドの原色は使わず、枠線の色だけ変える */
+.product-btn-amazon {
+  border-color: #E7A33E;
+  color: var(--color-deep);
+}
+
+.product-btn-rakuten {
+  border-color: #C9474A;
+  color: var(--color-deep);
+}
+
+.post-body .product-note {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-light);
+}
+
+@media (max-width: 600px) {
+  .product-inner {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .product-ph {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  .product-btn {
+    flex: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. アイ君の吹き出し（2026-12-01）
+   絵は assets/images/ai/○○.webp（400px・背景透明。原画 2048px は assets/_chara_ai/、公開されない・git管理外）
+     ai_basic_niko 基本（にっこり）     ai_basic_a  あ！（驚き・「実は…」）
+     ai_idea       ひらめき（コツ）     ai_stop     ストップ（注意）
+     ai_trouble    困った（お悩み）     ai_sad      しょんぼり（失敗・NG）
+     ai_recommend  おすすめ             ai_bow      おじぎ（しめくくり）
+     ai_aisatsu    あいさつ（はじめ）   ai_pikapika ピカピカ（きれいになった）
+     ai_huki1      床ふき               ai_huki2    スプレーで拭く
+   絵が読みこめないときは、仮の丸（.is-missing）で表示する
+   -------------------------------------------------------------------------- */
+.ai-talk {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 28px 0;
+}
+
+/* 右向き（アイ君が右）。同じ記事で続くときに、左右を変えて単調にしない */
+.ai-talk-right {
+  flex-direction: row-reverse;
+}
+
+.ai-face {
+  position: relative;
+  flex-shrink: 0;
+  width: 92px;
+  height: 92px;
+  margin: 0;
+}
+
+.ai-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 絵がまだないとき：うすい青の丸に、どの絵が入るかを書いておく */
+.ai-face.is-missing {
+  border: 2px dashed var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-accent-light);
+}
+
+.ai-face.is-missing img {
+  display: none;
+}
+
+.ai-face.is-missing::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--color-accent-dark);
+}
+
+.ai-name {
+  margin-top: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+/* 吹き出し */
+.ai-bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 600px;
+  padding: 14px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-bg-tint);
+}
+
+.post-body .ai-bubble p {
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.post-body .ai-bubble p + p {
+  margin-top: 6px;
+}
+
+/* しっぽ（左向き） */
+.ai-bubble::before,
+.ai-bubble::after {
+  content: "";
+  position: absolute;
+  top: 26px;
+  border: 8px solid transparent;
+}
+
+.ai-bubble::before {
+  left: -17px;
+  border-right: 9px solid var(--color-border);
+}
+
+.ai-bubble::after {
+  left: -15px;
+  border-right: 9px solid var(--color-bg-tint);
+}
+
+.ai-talk-right .ai-bubble::before {
+  left: auto;
+  right: -17px;
+  border-right: 8px solid transparent;
+  border-left: 9px solid var(--color-border);
+}
+
+.ai-talk-right .ai-bubble::after {
+  left: auto;
+  right: -15px;
+  border-right: 8px solid transparent;
+  border-left: 9px solid var(--color-bg-tint);
+}
+
+/* 注意のとき：黄色（からし色）の面 */
+.ai-talk-caution .ai-bubble {
+  border-color: var(--color-primary-line);
+  background: #FFF8E6;
+}
+
+.ai-talk-caution .ai-bubble::before {
+  border-right-color: var(--color-primary-line);
+}
+
+.ai-talk-caution .ai-bubble::after {
+  border-right-color: #FFF8E6;
+}
+
+.ai-talk-caution.ai-talk-right .ai-bubble::before {
+  border-right-color: transparent;
+  border-left-color: var(--color-primary-line);
+}
+
+.ai-talk-caution.ai-talk-right .ai-bubble::after {
+  border-right-color: transparent;
+  border-left-color: #FFF8E6;
+}
+
+/* 一覧の「見つからない」ときは、真ん中にそろえる */
+.tips-empty .ai-talk {
+  justify-content: center;
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .ai-talk {
+    gap: 12px;
+  }
+
+  .ai-face {
+    width: 72px;
+    height: 72px;
+  }
+
+  .ai-bubble {
+    padding: 12px 14px;
+  }
+
+  .ai-bubble::before,
+  .ai-bubble::after {
+    top: 20px;
+  }
+}
+
+.ai-bubble .tips-empty-title {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* 一覧の「見つからない」の面はうすい青なので、吹き出しは白に */
+.tips-empty .ai-bubble {
+  background: #fff;
+}
+
+.tips-empty .ai-bubble::after {
+  border-right-color: #fff;
+}
