@@ -8,7 +8,7 @@
       画像（grep "TODO 画像"）：
         ロゴ             → assets/img/logo.svg（今はテキスト）
         ファーストビュー → assets/img/hero.jpg（写真枠はいったん削除。写真ができたらヒーローに戻す）
-        作業事例         → assets/img/case-*.jpg（今はグレーのダミー枠）
+        作業事例         → assets/images/photos/ に配置済み（2026-12-09）
         OGP              → assets/img/ogp.png（2026-11-30 作成済み。元のHTMLは手元の knowledge/ogp/mieru-ogp-source.html）
       TODO 士業の確認：ホームページが一通りできて見直すタイミングで、ページとサービスの中から
         確認してもらうものをまとめて洗い出す（キャンセル料、注意事項、事例写真の掲載など）
@@ -66,7 +66,7 @@
   <!-- 丸ゴシック（ヒーロー見出しと「4つのみえる」「作業の流れ」の番号用）。text= で使う文字だけ読み込んで軽くしている。
        見出しの文言を変えたら、ここの text= も同じ文字にそろえること（ない文字だけ別の書体になる） -->
   <!-- ?v= はブラウザに古いCSSを使わせないための番号。style.css を変えたら日付などに書き換える -->
-  <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261202a">
+  <link rel="stylesheet" href="/mieru-osouji/assets/css/style.css?v=20261209a">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-TG9KYK977N"></script>
   <script>
@@ -157,13 +157,12 @@
         <h1 class="hero-title" id="hero-title"><span class="nw tc"><span class="dirty">料金</span>、</span><span class="nw tc"><span class="dirty">作業</span>、</span><span class="nw tc"><span class="dirty">仕上がり</span>、</span><br><span class="hero-accent">すべて</span>お見せします！</h1>
 
         <!-- 作業前 → 作業後 の写真を矢印つきで横に並べる（全画面共通）。
-             写真はまだ準備中なので読み上げ対象から外している（写真を入れたら aria-hidden を外し、img に alt を付ける）。
+             写真：作業前 5695・作業後 5708（2026-12-09 撮影分。assets/images/photos/）。
              泡の --x / --y はカードの左上を基準にした位置（カードの幅・高さに対する%） -->
-        <div class="hero-photos" aria-hidden="true">
+        <div class="hero-photos">
           <div class="hero-deco-group hero-deco-before">
             <figure class="hero-photo">
-              <!-- TODO 画像：作業前の写真。assets/img/hero-before.jpg ができたら <img src="/mieru-osouji/assets/img/hero-before.jpg" alt="作業前のエアコン"> に差し替え -->
-              <div class="ph-img">作業前の写真<br>（準備中）</div>
+              <img class="hero-photo-img" src="/mieru-osouji/assets/images/photos/aircon-5695-before.webp" alt="作業前のエアコン。吹き出し口に黒いカビがついている" width="1600" height="1200" fetchpriority="high">
             </figure>
             <span class="bubble" style="--x: -30%; --y: -26%; --s: 38px; --d: 0s;"></span>
             <span class="bubble bubble-dot" style="--x: -16%; --y: 92%; --s: 14px; --d: -1s;"></span>
@@ -173,8 +172,7 @@
           </span>
           <div class="hero-deco-group hero-deco-after">
             <figure class="hero-photo">
-              <!-- TODO 画像：作業後の写真。assets/img/hero-after.jpg ができたら <img src="/mieru-osouji/assets/img/hero-after.jpg" alt="作業後のエアコン"> に差し替え -->
-              <div class="ph-img">作業後の写真<br>（準備中）</div>
+              <img class="hero-photo-img" src="/mieru-osouji/assets/images/photos/aircon-5708-after.webp" alt="作業後のエアコン。カビが落ちてきれいになった吹き出し口" width="1600" height="1200">
             </figure>
             <span class="bubble" style="--x: 104%; --y: -14%; --s: 24px; --d: -2.5s;"></span>
             <span class="bubble bubble-dot" style="--x: 92%; --y: 108%; --s: 12px; --d: -6s;"></span>
@@ -347,72 +345,72 @@
              左右ボタンは assets/js/price-carousel.js。JSがなくても横スクロール（スワイプ）で見られる。
              カードの金額は最低額のキャンペーン価格（2026-11-15の料金表）。料金を変えたら /mieru-osouji/service/ 以下もそろえる。
              「詳しく見る」のリンク先は各サービスの詳細ページ（一覧は /mieru-osouji/service/）
-             TODO 画像：各カードの .ph-img を <img src="/mieru-osouji/assets/img/price-○○.jpg" alt="" loading="lazy"> に差し替え
+             写真は assets/images/photos/（2026-12-09 全カード配置済み）
              （名前は見出しで伝わるので alt は空。写真は画面幅に応じて 10:9・3:2・6:5 のどれかに切り抜いて表示される） -->
         <div class="price-carousel fade-in" data-carousel>
           <ul class="price-track" data-carousel-track tabindex="0" aria-label="サービスごとの料金">
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/aircon-5714-finished.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>エアコン</h3>
               <p class="price-card-price"><span class="price-card-num">8,000</span>円〜<span class="price-card-tax">（キャンペーン価格・税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/aircon/" aria-label="エアコンの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/stove-5799-after.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>キッチン</h3>
               <p class="price-card-price"><span class="price-card-num">13,500</span>円〜<span class="price-card-tax">（キャンペーン価格・税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/kitchen/" aria-label="キッチンの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/range-hood-5584-fan-after.webp" alt="" width="1200" height="1600" loading="lazy"></div>
               <h3>レンジフード</h3>
               <p class="price-card-price"><span class="price-card-num">9,000</span>円〜<span class="price-card-tax">（キャンペーン価格・税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/range-hood/" aria-label="レンジフードの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/bath-5877-faucet-after.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>浴室</h3>
               <p class="price-card-price"><span class="price-card-num">14,000</span>円<span class="price-card-tax">（キャンペーン価格・税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/bathroom/" aria-label="浴室の料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/washbasin-5791-after.webp" alt="" width="1200" height="1600" loading="lazy"></div>
               <h3>洗面台</h3>
               <p class="price-card-price"><span class="price-card-num">7,000</span>円<span class="price-card-tax">（キャンペーン価格・税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/washbasin/" aria-label="洗面台の料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/toilet-5803-after.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>トイレ</h3>
               <p class="price-card-price"><span class="price-card-num">7,000</span>円<span class="price-card-tax">（キャンペーン価格・税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/toilet/" aria-label="トイレの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/washing-machine-5949.webp" alt="" width="1200" height="1600" loading="lazy"></div>
               <h3>洗濯機</h3>
               <p class="price-card-price"><span class="price-card-num">10,000</span>円〜<span class="price-card-tax">（キャンペーン価格・税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/washing-machine/" aria-label="洗濯機の料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/floor-5800-after.webp" alt="" width="1200" height="1600" loading="lazy"></div>
               <h3>フロア</h3>
               <p class="price-card-price"><span class="price-card-num">8,000</span>円〜<span class="price-card-tax">（キャンペーン価格・税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/floor/" aria-label="フロアの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/window-5673-frame.webp" alt="" width="1200" height="1600" loading="lazy"></div>
               <h3>窓・サッシ</h3>
               <p class="price-card-price"><span class="price-card-num">4,000</span>円〜<span class="price-card-tax">（キャンペーン価格・税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/window/" aria-label="窓・サッシの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/balcony-5891-after.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>ベランダ・バルコニー</h3>
               <p class="price-card-price"><span class="price-card-num">10,000</span>円〜<span class="price-card-tax">（キャンペーン価格・税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/balcony/" aria-label="ベランダ・バルコニーの料金を詳しく見る">詳しく見る</a>
             </li>
             <li class="price-card">
-              <div class="price-card-photo"><div class="ph-img" role="img" aria-label="写真（準備中）">写真（準備中）</div></div>
+              <div class="price-card-photo"><img src="/mieru-osouji/assets/images/photos/kitchen-5794-after.webp" alt="" width="1600" height="1200" loading="lazy"></div>
               <h3>空室清掃<small>20㎡〜（1R・1K目安）</small></h3>
               <p class="price-card-price"><span class="price-card-num">25,000</span>円〜<span class="price-card-tax">（税込）</span></p>
               <a class="price-card-link" href="/mieru-osouji/service/vacant-room/" aria-label="空室清掃の料金を詳しく見る">詳しく見る</a>
@@ -491,36 +489,36 @@
         <h2 class="section-title wipe">作業事例</h2>
         <p class="section-lead fade-in">エアコンクリーニングの作業の様子を、作業前から洗浄後の水まで写真でご紹介します。</p>
         <!-- エアコンクリーニングの事例を1件だけ、工程順の写真5枚で見せる。ほかの事例は /mieru-osouji/cases/ で紹介する。
-             TODO 画像：assets/img/case-before.jpg / case-masking.jpg / case-wash.jpg / case-after.jpg / case-water.jpg ができたら <img> に差し替え
+             写真は assets/images/photos/（作業前 5696・養生 5699・分解 5745・作業後 5707・水 5686）。分解 5745 だけ別のお宅の可能性あり
              TODO 文言：写真の下のひとことは仮の文。実際の事例に合わせて書き換える -->
         <ol class="case-steps stagger">
           <li class="case-step rise">
             <figure>
-              <div class="ph-img" role="img" aria-label="作業前の写真（準備中）">作業前（準備中）</div>
+              <img src="/mieru-osouji/assets/images/photos/aircon-5696-before.webp" alt="作業前。吹き出し口の奥についた黒いカビ" width="1600" height="1200" loading="lazy">
               <figcaption><span class="case-step-label">作業前</span>吹き出し口の奥に、黒いカビが見えます。</figcaption>
             </figure>
           </li>
           <li class="case-step rise">
             <figure>
-              <div class="ph-img" role="img" aria-label="養生の写真（準備中）">養生（準備中）</div>
+              <img src="/mieru-osouji/assets/images/photos/aircon-5699-masking.webp" alt="養生。エアコンのまわりをシートで覆ったところ" width="1600" height="1200" loading="lazy">
               <figcaption><span class="case-step-label">養生</span>壁や床が濡れないよう、シートで覆います。</figcaption>
             </figure>
           </li>
           <li class="case-step rise">
             <figure>
-              <div class="ph-img" role="img" aria-label="分解・洗浄の写真（準備中）">分解・洗浄（準備中）</div>
-              <figcaption><span class="case-step-label">分解・洗浄</span>専用の機材を使って洗浄します。</figcaption>
+              <img src="/mieru-osouji/assets/images/photos/aircon-5745-parts.webp" alt="分解。外したパネルやフィルター" width="1600" height="1200" loading="lazy">
+              <figcaption><span class="case-step-label">分解・洗浄</span>パネルやフィルターを外して、専用の機材で洗浄します。</figcaption>
             </figure>
           </li>
           <li class="case-step rise">
             <figure>
-              <div class="ph-img" role="img" aria-label="作業後の写真（準備中）">作業後（準備中）</div>
+              <img src="/mieru-osouji/assets/images/photos/aircon-5707-after.webp" alt="作業後。カビが落ちた吹き出し口" width="1600" height="1200" loading="lazy">
               <figcaption><span class="case-step-label">作業後</span>吹き出し口の奥まで、カビが落ちました。</figcaption>
             </figure>
           </li>
           <li class="case-step rise">
             <figure>
-              <div class="ph-img" role="img" aria-label="洗浄後の水の写真（準備中）">洗浄後の水（準備中）</div>
+              <img src="/mieru-osouji/assets/images/photos/aircon-5686-dirty-water.webp" alt="洗浄後の水。バケツにたまった黒い水" width="1200" height="1600" loading="lazy">
               <figcaption><span class="case-step-label">洗浄後の水</span>エアコンから出てきた、汚れた水です。</figcaption>
             </figure>
           </li>

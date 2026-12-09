@@ -618,6 +618,16 @@ body.header-floating {
   line-height: 1.5;
 }
 
+/* 写真（.ph-img と同じ 4:3。画面によって下の @media で正方形にする） */
+.hero-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
 .hero-deco-before .hero-photo {
   transform: rotate(-4deg);
 }
@@ -1129,6 +1139,16 @@ html.js .hero-title.is-intro .hero-accent::after {
   }
 }
 
+/* 縦長の写真でもカードの高さが変わらないよう、写真は枠いっぱいに重ねて切り抜く */
+.price-card-photo {
+  position: relative;
+}
+
+.price-card-photo img {
+  position: absolute;
+  inset: 0;
+}
+
 .price-card-photo img,
 .price-card-photo .ph-img {
   width: 100%;
@@ -1478,6 +1498,15 @@ html.js .price-carousel-btn {
 
 .case-step figure {
   margin: 0;
+}
+
+.case-step img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
 .case-step figcaption {
@@ -2106,7 +2135,8 @@ html.js .price-carousel-btn {
 
 /* 縦向きのタブレット：写真を正方形にして高さを出す */
 @media (min-width: 601px) and (max-width: 1239px) and (orientation: portrait) {
-  .hero-photo .ph-img {
+  .hero-photo .ph-img,
+  .hero-photo-img {
     aspect-ratio: 1 / 1;
   }
 }
@@ -2145,7 +2175,8 @@ html.js .price-carousel-btn {
     --hero-gap: clamp(28px, 6vh, 64px);
   }
 
-  .hero-photo .ph-img {
+  .hero-photo .ph-img,
+  .hero-photo-img {
     aspect-ratio: 1 / 1;
   }
 
